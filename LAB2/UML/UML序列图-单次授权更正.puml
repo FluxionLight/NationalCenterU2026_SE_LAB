@@ -1,0 +1,71 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam sequenceArrowColor #465D6C
+skinparam sequenceParticipantBorderColor #546F81
+skinparam sequenceParticipantBackgroundColor #F6FAFC
+hide footbox
+autonumber
+title UML 序列图｜已结算记录的单次授权更正
+
+actor "管理员" as Admin
+actor "被授权成员" as Member
+boundary "安卓端" as App
+control "审核与更正" as Audit
+participant "收支记账" as Ledger
+participant "共同结算" as Settlement
+database "共享账务存储" as DB
+
+group 发放单次授权
+  Admin -> App : 选择已结算记录和成员
+  App -> Audit : 发放授权(账本、记录、成员、当前版本)
+  Audit -> DB : 开启写事务并锁定账本\n校验管理员、目标成员和记录版本
+  alt 允许发放
+    Audit -> DB : 保存未使用授权和发放日志\n提交事务
+    Audit --> App : 返回授权结果
+    App --> Admin : 显示授权已发放
+  else 权限、结算关系或版本不符
+    Audit -> DB : 回滚事务
+    Audit --> App : 拒绝并返回原因
+  end
+end
+
+group 更正及一次性提交
+  Member -> App : 打开授权并填写金额、原因
+  App -> Audit : 提交更正(请求标识、授权、预期版本、输入)
+  Audit -> DB : 开启写事务并锁定账本\n复核当前成员及请求归属
+  alt 访问权限无效
+    Audit -> DB : 回滚
+    Audit --> App : 拒绝访问
+  else 同一成员的同一请求已成功
+    Audit -> DB : 读取该成员的原处理结果\n结束当前事务
+    Audit --> App : 返回原结果
+  else 新请求
+    Audit -> DB : 核对授权未使用且与成员、记录、版本一致
+    alt 授权不符、版本冲突或输入非法
+      Audit -> DB : 回滚
+      Audit --> App : 返回具体原因或提示刷新
+    else 校验通过
+      Audit -> Ledger : 生成新修订并重算账面余额
+      Ledger --> Audit : 新版本保持已审核\n余额可因更正变负
+      Audit -> Settlement : 按已配置规则计算受影响的结算结果
+      Settlement --> Audit : 返回新结算版本
+      Audit -> DB : 写入新修订、余额、结算结果、授权消耗\n记录操作日志和请求结果
+      alt 所有数据写入成功
+        Audit -> DB : 提交事务
+        Audit --> App : 返回新修订和账面结果
+        App --> Member : 展示余额和前后版本\n统计按已提交的有效版本读取
+      else 写入或提交前失败
+        Audit -> DB : 回滚整组写入
+        Audit --> App : 返回未完成，可使用原请求标识重试
+      end
+    end
+  end
+end
+
+note over Ledger,Settlement
+  示例：有效收入 600，支出 450，余额 150
+  收入获授权改为 400 后，账面余额为 -50
+  分摊算法待确认，图中采用已有策略作为计算前提
+end note
+@enduml

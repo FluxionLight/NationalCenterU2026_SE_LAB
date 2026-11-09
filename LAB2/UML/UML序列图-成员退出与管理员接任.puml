@@ -1,0 +1,80 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam sequenceArrowColor #465D6C
+skinparam sequenceParticipantBorderColor #546F81
+skinparam sequenceParticipantBackgroundColor #F6FAFC
+hide footbox
+autonumber
+title UML 序列图｜成员退出后的权限和数据变化
+
+actor "退出成员" as Member
+actor "剩余成员" as Remaining
+boundary "安卓端" as App
+control "账本与成员权限" as Service
+participant "共同结算" as Settlement
+database "共享账务存储" as DB
+
+Member -> App : 打开退出确认页
+App -> Service : 查询退出预览
+Service -> DB : 核对当前成员及管理员，读取接任候选
+Service --> App : 返回预览及当前候选条件
+opt 最后一名管理员退出且最高净额并列
+  App --> Member : 展示并列最高的候选成员
+  Member -> App : 在并列者中选定接任人
+end
+Member -> App : 确认退出账本
+App -> Service : 提交退出(账本、请求标识、所选成员)
+Service -> DB : 校验请求归属，开启写事务并锁定账本
+alt 同一用户的退出请求已经成功
+  Service -> DB : 读取原退出回执\n结束事务
+  Service --> App : 返回退出结果
+else 新请求
+  Service -> DB : 核对当前成员身份及退出后的管理员数量
+  opt 当前成员有效且是最后一名管理员
+    Service -> Settlement : 获取剩余成员的净存钱额度
+    Settlement -> DB : 读取已审核归属收入及有效分摊
+    Settlement --> Service : 净额 = 归属收入 - 应分摊支出
+    Service -> Service : 唯一最高者自动接任\n并列时复核所选者仍在最高净额候选中
+  end
+  alt 当前无权限、无人接任或无法确定净额
+    Service -> DB : 暂不提交退出，结束事务
+    Service --> App : 返回无权限或接任待确认
+  else 并列且未选择，或所选成员已不符合条件
+    Service -> DB : 结束事务
+    Service --> App : 要求刷新预览并选定有效接任人
+  else 当前可退出
+    Service -> DB : 结束当前成员资格\n如需接任则赋予确认的接任人管理员角色
+    Service -> DB : 保存退出回执、接任依据及操作日志
+    note right of DB
+      历史账目、分摊、修订及结算记录保留原成员
+      退出不改账面余额，也不触发结算
+    end note
+    alt 所有数据写入成功
+      Service -> DB : 提交事务
+      Service --> App : 返回退出成功
+      App --> Member : 返回账本列表
+    else 写入或提交前失败
+      Service -> DB : 回滚退出及角色变化
+      Service --> App : 返回未完成，可使用原请求标识重试
+    end
+  end
+end
+
+opt 成功退出后，旧页面仍发出请求
+  App -> Service : 请求查看或修改原账本
+  Service -> DB : 检查当前成员关系
+  Service --> App : 拒绝访问
+end
+Remaining -> App : 刷新账本和成员角色
+App -> Service : 读取账本及当前角色
+Service -> DB : 校验剩余成员身份并读取已提交结果
+Service --> App : 返回更新后的成员列表及角色
+App --> Remaining : 展示当前权限和保留的历史
+
+legend bottom
+最高净额允许为负。并列时由退出者从并列者中选定接任人。
+无人接任或无法取得分摊额度时暂缓退出，规则待确认。
+未处理申请的后续规则待确认。
+endlegend
+@enduml

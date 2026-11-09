@@ -1,0 +1,177 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam nodesep 33
+skinparam ranksep 35
+skinparam classBackgroundColor #F6FAFC
+skinparam classBorderColor #546F81
+skinparam ArrowColor #546F81
+hide circle
+hide empty methods
+title UML 类图｜多人共享记账核心领域
+
+package "账本与成员" {
+  class "用户" as User {
+    用户标识
+  }
+  class "共享账本" as Book {
+    账本标识
+    名称
+  }
+  class "账本成员" as Member {
+    成员标识
+    角色集合
+    当前有效
+    加入时间
+    退出时间
+    是否具备角色(角色)
+    结束成员资格(时间)
+  }
+  enum "账本角色" as Role {
+    普通成员
+    审核员
+    管理员
+  }
+  class "邀请链接" as Invite {
+    链接标识
+    令牌摘要
+    使用时间 [0..1]
+    标记使用(时间)
+  }
+}
+
+package "收支与审核" {
+  class "收支记录" as Entry {
+    记录标识
+    实际录入成员标识
+    收入或支出
+    审核状态
+    当前版本号
+    提交审核()
+    撤回()
+    追加修订(新版本)
+  }
+  enum "审核状态" as State {
+    草稿
+    待审核
+    已审核
+    已驳回
+    已撤回
+    已作废
+  }
+  class "记录修订" as Revision {
+    版本号
+    金额 [0..1]
+    发生时间 [0..1]
+    类别标识 [0..1]
+    归属成员标识 [0..1]
+    备注 [0..1]
+  }
+  class "收支类别" as Category {
+    类别标识
+    所属账本
+    名称
+  }
+  class "支出参与明细" as Share {
+    参与成员
+    应分摊金额 [0..1]
+  }
+  class "审核决定" as Review {
+    审核员
+    通过或驳回
+    原因
+    处理时间
+  }
+  class "更正或作废申请" as Application {
+    原因
+    处理结果
+    替代记录 [0..1]
+  }
+  class "单次更正授权" as Grant {
+    授权标识
+    管理员
+    被授权成员
+    使用时间 [0..1]
+    产生的修订号 [0..1]
+    匹配(成员, 记录, 版本)
+    标记使用(时间)
+  }
+}
+
+package "结算" {
+  class "共同结算" as Settlement {
+    结算标识
+    当前版本号
+  }
+  class "结算版本" as Snapshot {
+    版本号
+    结算结果
+  }
+}
+
+package "辅助业务" {
+  class "月度预算" as Budget {
+    账本标识
+    所属月份
+    固定额度
+  }
+  class "共同存钱计划" as Plan {
+    账本标识
+    计划标识
+    目标与进度口径待确认
+  }
+  class "导入候选" as Import {
+    账本标识
+    来源
+    来源记录标识
+    映射结果
+    形成的记录标识 [0..1]
+  }
+  class "操作日志" as Log {
+    账本标识
+    操作者
+    操作对象与结果
+    变更前后内容
+    时间
+  }
+}
+
+User "1" -- "0..*" Member : 参与
+Book "1" -- "0..*" Member : 保留历史成员
+Member ..> Role : 可兼任
+Book "1" -- "0..*" Invite : 发放
+Invite "0..1" --> "0..1" Member : 成功入组
+Book "1" -- "0..*" Entry : 收支
+Entry ..> State
+Entry "1" *-- "1..*" Revision : 修订历史
+Revision "1" *-- "0..*" Share : 支出参与
+Revision "1" -- "0..*" Review : 审核历史
+Revision "0..*" --> "0..1" Category : 归类
+Application "0..*" --> "1" Revision : 被更正或作废的版本
+Grant "0..*" --> "1" Revision : 绑定原版本
+Book "1" -- "0..*" Settlement
+Settlement "1" *-- "1..*" Snapshot : 历史版本
+Snapshot "0..*" -- "1..*" Revision : 依据的有效版本
+Settlement -[hidden]down-> Budget
+Budget -[hidden]right-> Plan
+Plan -[hidden]right-> Import
+Import -[hidden]right-> Log
+
+note bottom of Member
+  同一用户在同一账本至多有一个有效成员关系
+  退出仅结束成员资格，保留历史归属
+end note
+note bottom of Revision
+  草稿允许字段暂缺，提交时校验
+  输入金额 0 至 20000，最多两位小数
+  归属成员和参与成员须来自同一账本
+end note
+note bottom of Snapshot
+  结算通过关联表达，不属于审核状态枚举
+  分摊算法、周期和尾差规则待确认
+end note
+legend bottom
+辅助业务按账本标识关联共享账本
+同一账本同一月份至多一份预算
+endlegend
+@enduml

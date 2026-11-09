@@ -1,0 +1,74 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam sequenceArrowColor #465D6C
+skinparam sequenceParticipantBorderColor #546F81
+skinparam sequenceParticipantBackgroundColor #F6FAFC
+hide footbox
+autonumber
+title UML 序列图｜邀请链接的生成与接受
+
+actor "管理员" as Admin
+actor "受邀用户" as Guest
+boundary "安卓端" as App
+control "账本与成员权限" as Service
+database "共享账务存储" as DB
+
+group 生成并交给管理员分享
+  Admin -> App : 生成邀请链接
+  App -> Service : 请求创建邀请(账本)
+  Service -> DB : 开启写事务并复核管理员角色
+  alt 当前有管理员权限
+    Service -> DB : 保存未使用邀请并提交
+    Service --> App : 返回唯一邀请链接
+    App --> Admin : 可通过微信或 QQ 分享
+  else 权限无效
+    Service -> DB : 结束事务
+    Service --> App : 拒绝生成
+  end
+end
+
+group 受邀用户打开链接并接受邀请
+  Guest -> App : 打开链接
+  App -> App : 识别当前用户
+  break 身份尚未识别
+    App --> Guest : 提示识别身份后继续
+  end
+  App -> Service : 接受邀请(令牌、请求标识)
+  Service -> DB : 解析链接所属账本并开启写事务\n锁定账本与邀请，检查请求归属
+  alt 同一用户的同一请求已成功
+    Service -> DB : 取回原入组回执并结束事务
+    Service --> App : 返回原回执
+  else 链接无效、已被使用或已是有效成员
+    Service -> DB : 结束事务
+    Service --> App : 提示对应原因
+  else 链接有效且可加入
+    Service -> DB : 创建普通成员关系，标记链接已使用\n保存入组回执与操作日志
+    alt 所有数据写入成功
+      Service -> DB : 提交事务
+      Service --> App : 返回加入成功
+    else 写入或提交前失败
+      Service -> DB : 回滚成员关系与链接使用标记
+      Service --> App : 返回未完成，可使用原请求标识重试
+    end
+  end
+end
+
+opt 获得入组成功回执后进入账本
+  App -> Service : 按当前身份请求账本首页
+  Service -> DB : 核对有效成员关系并读取可见数据
+  alt 成员资格仍有效
+    Service --> App : 返回按当前权限可见的账本
+    App --> Guest : 展示账本首页和当前角色
+  else 已退出
+    Service --> App : 拒绝读取账本
+    App --> Guest : 提示当前已无访问权限
+  end
+end
+
+note over Service,DB
+  两人同时接受同一链接，至多一人写入成功
+  入组失败时不消耗链接
+  链接的自动失效期限仍待确认
+end note
+@enduml
