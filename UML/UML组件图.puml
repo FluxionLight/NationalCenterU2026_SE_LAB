@@ -36,7 +36,7 @@ Core --> DB : 按事务读写账目
 
 Audit --> Ledger : 生成修订、更新余额
 Audit --> Settlement : 更新受影响结果
-Member --> Settlement : 读取接任净额
+Member --> Settlement : 读取接任净额及并列候选
 Budget --> Query : 同月有效支出
 Import --> Ledger : 复用校验和入账流程
 Import ..> Adapter : 授权后的数据来源

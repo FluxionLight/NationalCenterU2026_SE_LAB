@@ -15,8 +15,16 @@ control "账本与成员权限" as Service
 participant "共同结算" as Settlement
 database "共享账务存储" as DB
 
+Member -> App : 打开退出确认页
+App -> Service : 查询退出预览
+Service -> DB : 核对当前成员及管理员，读取接任候选
+Service --> App : 返回预览及当前候选条件
+opt 最后一名管理员退出且最高净额并列
+  App --> Member : 展示并列最高的候选成员
+  Member -> App : 在并列者中选定接任人
+end
 Member -> App : 确认退出账本
-App -> Service : 提交退出(账本、请求标识)
+App -> Service : 提交退出(账本、请求标识、所选成员)
 Service -> DB : 校验请求归属，开启写事务并锁定账本
 alt 同一用户的退出请求已经成功
   Service -> DB : 读取原退出回执\n结束事务
@@ -27,13 +35,16 @@ else 新请求
     Service -> Settlement : 获取剩余成员的净存钱额度
     Settlement -> DB : 读取已审核归属收入及有效分摊
     Settlement --> Service : 净额 = 归属收入 - 应分摊支出
-    Service -> Service : 检查是否有唯一最高净额成员\n允许最高净额为负
+    Service -> Service : 唯一最高者自动接任\n并列时复核所选者仍在最高净额候选中
   end
-  alt 当前无权限，或最后管理员的接任规则待确认
+  alt 当前无权限、无人接任或无法确定净额
     Service -> DB : 暂不提交退出，结束事务
     Service --> App : 返回无权限或接任待确认
+  else 并列且未选择，或所选成员已不符合条件
+    Service -> DB : 结束事务
+    Service --> App : 要求刷新预览并选定有效接任人
   else 当前可退出
-    Service -> DB : 结束当前成员资格\n如需接任则赋予唯一最高净额成员管理员角色
+    Service -> DB : 结束当前成员资格\n如需接任则赋予确认的接任人管理员角色
     Service -> DB : 保存退出回执、接任依据及操作日志
     note right of DB
       历史账目、分摊、修订及结算记录保留原成员
@@ -62,7 +73,8 @@ Service --> App : 返回更新后的成员列表及角色
 App --> Remaining : 展示当前权限和保留的历史
 
 legend bottom
-并列、无人接任及未处理申请的业务规则仍待确认
-图中「暂不提交」是可审查的初稿处理建议
+最高净额允许为负。并列时由退出者从并列者中选定接任人。
+无人接任、无法取得分摊额度和未处理申请的后续规则待确认。
+这些未定情况暂缓退出是设计假设。
 endlegend
 @enduml
