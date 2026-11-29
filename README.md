@@ -103,6 +103,7 @@ SE/
 
 ## 文档入口
 
+- [实验报告（Markdown 可编辑稿）](docs/实验报告.md)
 - [需求说明](docs/requirements.md)
 - [架构、数据与业务流程](docs/architecture.md)
 - [本机 HTTP 接口](docs/api.md)
