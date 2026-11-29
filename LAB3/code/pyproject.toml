@@ -17,6 +17,9 @@ shared-ledger = "shared_ledger.cli:main"
 [tool.setuptools.package-data]
 shared_ledger = ["static/*", "schema.sql"]
 
+[tool.setuptools.packages.find]
+include = ["shared_ledger*"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

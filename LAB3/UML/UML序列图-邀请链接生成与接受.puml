@@ -1,0 +1,46 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+hide footbox
+autonumber
+title UML 序列图｜单次邀请的生成与接受
+actor "管理员" as Admin
+actor "被邀请者" as User
+boundary "桌面浏览器" as UI
+control Application as App
+participant MemberService as Service
+database SQLite as DB
+Admin -> UI : 生成邀请
+UI -> App : invite.create + 会话 + request_id
+App -> DB : BEGIN IMMEDIATE，验证管理员
+App -> Service : create_invite(data)
+Service -> DB : 写入邀请和令牌摘要
+App -> DB : 保存成功日志和请求回执，COMMIT
+App --> UI : 可复制的单次链接
+Admin -> User : 通过微信或 QQ 等分享
+User -> UI : 在同一本机服务打开链接
+opt 未登录
+ User -> UI : 注册或登录
+end
+UI -> App : invite.accept + 会话 + request_id
+App -> DB : BEGIN IMMEDIATE，验证会话与请求
+alt 原成功请求，当前仍是有效成员
+ App -> DB : 读取已提交的回执
+ App --> UI : 原加入结果
+else 新请求
+ App -> Service : accept_invite(data)
+ Service -> DB : 查邀请摘要和使用状态，检查当前成员唯一性
+ alt 无效、已使用或已经是成员
+  App -> DB : ROLLBACK
+  App --> UI : 明确失败原因
+ else 有效
+  Service -> DB : 创建普通成员，标记链接已使用
+  App -> DB : 写日志和回执，COMMIT
+  App --> UI : 加入成功，刷新可访问账本
+ end
+end
+note over Service,DB
+写事务串行协调同一链接，两人争抢最多一人加入
+入组失败不消耗邀请，退出后的旧回执不恢复成员资格
+end note
+@enduml

@@ -44,8 +44,11 @@ class Application:
 
     def command(self, token: str, action: str, payload: dict, request_id: str) -> dict:
         """Replay a committed result only for the same actor and identical input."""
-        require(action in COMMANDS, "未知业务操作", "not_found", 404)
+        require(isinstance(action, str) and action in COMMANDS, "未知业务操作", "not_found", 404)
         require(isinstance(payload, dict), "请求数据必须是对象")
+        for key, value in payload.items():
+            if key.endswith("_id") and value is not None:
+                require(isinstance(value, str), "对象标识必须是文本")
         require(
             isinstance(request_id, str) and bool(re.fullmatch(r"[A-Za-z0-9_-]{8,128}", request_id)),
             "请求需要 8 至 128 位唯一操作标识",
@@ -66,15 +69,17 @@ class Application:
                         "conflict",
                         409,
                     )
-                    if payload.get("book_id") and action != "member.leave":
-                        context.member(payload["book_id"])
-                    return json.loads(saved["result"])
+                    result = json.loads(saved["result"])
+                    scope = result.get("book_id") or payload.get("book_id")
+                    if scope and action != "member.leave":
+                        context.member(scope)
+                    return result
                 if action not in ("book.create", "invite.accept"):
                     require(isinstance(payload.get("book_id"), str), "请指定账本")
                     context.member(payload["book_id"])
                 service, method = COMMANDS[action]
                 result = getattr(service(context), method)(payload)
-                book_id = payload.get("book_id") or result.get("book_id")
+                book_id = result.get("book_id") or payload.get("book_id")
                 details = {"request_id": request_id, "result": self._redact(result)}
                 context.log(book_id, action, "success", details)
                 connection.execute(
@@ -121,10 +126,11 @@ class Application:
             return [Application._redact(item) for item in value]
         return value
 
-    def query(self, token: str, name: str, payload: dict | None = None):
+    def query(self, token: str, name: str, payload: dict | None = None):  # pylint: disable=too-many-return-statements
         """Return a coherent read without allowing arbitrary method dispatch."""
         data = payload or {}
         require(isinstance(data, dict), "查询数据必须是对象")
+        require(isinstance(name, str), "查询名称必须是文本")
         with self.database.snapshot() as connection:
             user_id = self.auth.user(connection, token)
             context = Context(connection, user_id)

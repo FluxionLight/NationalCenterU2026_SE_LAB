@@ -74,6 +74,7 @@ class Context:
 
     def member(self, book_id: str, role: Role | None = None) -> Member:
         """Always check current membership, including before cached replies."""
+        require(isinstance(book_id, str), "请指定有效账本")
         row = self.db.execute(
             "SELECT * FROM members WHERE book_id=? AND user_id=? AND active=1",
             (book_id, self.user_id),
@@ -94,6 +95,7 @@ class Context:
     def entry(self, book_id: str, entry_id: str):
         """Load the current entry only through its authorized ledger."""
         self.member(book_id)
+        require(isinstance(entry_id, str), "请指定有效记录")
         row = self.db.execute(
             "SELECT * FROM entries WHERE id=? AND book_id=?",
             (entry_id, book_id),
@@ -158,9 +160,10 @@ class Context:
         )
 
     def log(self, book_id: str | None, action: str, outcome: str, details: dict):
-        """Store audit evidence in the same transaction as a successful operation."""
+        """Store audit evidence within the successful operation's transaction."""
         self.db.execute(
-            "INSERT INTO logs(book_id,user_id,action,outcome,details,created_at) VALUES(?,?,?,?,?,?)",
+            "INSERT INTO logs(book_id,user_id,action,outcome,details,created_at) "
+            "VALUES(?,?,?,?,?,?)",
             (book_id, self.user_id, action, outcome, encode(details), now()),
         )
 

@@ -29,7 +29,7 @@ function el(tag, attributes = {}, ...children) {
     else if (key === "text") element.textContent = value;
     else if (value !== null && value !== false) element.setAttribute(key, value === true ? "" : value);
   }
-  for (const child of children.flat()) {
+  for (const child of children.flat(Infinity)) {
     if (child !== null && child !== undefined) element.append(child instanceof Node ? child : String(child));
   }
   return element;
@@ -40,7 +40,8 @@ function button(title, callback, style = "") {
 }
 
 function cash(cents) {
-  return `¥${(cents / 100).toLocaleString("zh-CN", {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+  const value = (Math.abs(cents) / 100).toLocaleString("zh-CN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  return `${cents < 0 ? "-" : ""}¥${value}`;
 }
 
 function toast(message, error = false) {
@@ -76,7 +77,7 @@ function query(name, payload = {}) {
 }
 
 async function command(action, payload = {}) {
-  const data = {book_id: state.book, ...payload};
+  const data = ["book.create", "invite.accept"].includes(action) ? {...payload} : {book_id: state.book, ...payload};
   const key = JSON.stringify({action, data});
   if (!pendingRequests.has(key)) pendingRequests.set(key, crypto.randomUUID());
   const result = await api("/api/command", {action, payload: data, request_id: pendingRequests.get(key)});

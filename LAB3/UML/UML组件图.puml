@@ -1,0 +1,54 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam componentBackgroundColor #F2F7F3
+skinparam componentBorderColor #366251
+skinparam ArrowColor #366251
+title UML 组件图｜桌面浏览器与本地 Python 应用
+component "桌面浏览器\nstatic/index.html + app.js + style.css" as Browser
+component "本机 HTTP 服务\nserver.py / LedgerServer" as HTTP
+component "认证与会话\nauth.py" as Auth
+component "业务接口与幂等回执\napplication.py" as API
+package "九个业务模块" {
+ component "账本与成员权限\nmembers.py" as Member
+ component "收支记账\nentries.py" as Entry
+ component "审核与更正\nentries.py" as Audit
+ component "查询与统计\nreporting.py" as Stats
+ component "共同结算\nreporting.py" as Settlement
+ component "月度预算\nextras.py" as Budget
+ component "共同存钱计划\nextras.py" as Plan
+ component "CSV 自动记账\nextras.py" as Import
+ component "操作日志\nContext.log / QueryService.logs" as Log
+}
+component "请求上下文与事务\nstorage.py / Context / Database" as DB
+database "SQLite 文件\n外键、唯一索引、WAL" as SQLite
+Browser --> HTTP : 同一本机服务的 HTTP / JSON
+HTTP --> Auth : 注册、登录、退出
+HTTP --> API : Bearer 会话、请求编号
+API --> Auth : 每次查询与写入鉴权
+API --> Member
+API --> Entry
+API --> Audit
+API --> Stats
+API --> Settlement
+API --> Budget
+API --> Plan
+API --> Import
+API --> Log
+Member --> DB
+Entry --> DB
+Audit --> Settlement : 更正后更新受影响快照
+Import --> Entry : 统一金额校验与草稿创建
+Settlement --> DB
+Stats --> DB
+Budget --> DB
+Plan --> DB
+Log --> DB
+DB --> SQLite
+legend bottom
+服务监听 127.0.0.1，支持本机多账号会话
+CSV 为用户授权的本地账单，第三方资金接口待确认
+从安卓设计调整为桌面浏览器，保留原有九个模块
+endlegend
+@enduml

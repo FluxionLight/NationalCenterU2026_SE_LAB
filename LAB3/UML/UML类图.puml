@@ -1,0 +1,119 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam classBackgroundColor #F2F7F3
+skinparam classBorderColor #366251
+skinparam ArrowColor #366251
+hide empty members
+title UML 类图｜实验三的服务与持久化对象
+package "应用入口" {
+ class Application {
+  command(token, action, payload, request_id)
+  query(token, name, payload)
+ }
+ class AuthService {
+  register(username, password, display_name)
+  login(username, password)
+  user(connection, token)
+  logout(token)
+ }
+}
+package "请求作用域" {
+ class Context {
+  db
+  user_id
+  member(book_id, role)
+  expect(entry, version)
+  write_revision(...)
+  log(...)
+ }
+ class MemberService {
+  create_book(data)
+  accept_invite(data)
+  set_roles(data)
+  exit_preview(book_id)
+  leave(data)
+ }
+ class EntryService {
+  create(data)
+  submit(data)
+  withdraw(data)
+  review(data)
+  request_correction(data)
+  grant(data)
+  correct_settled(data)
+ }
+ class QueryService {
+  entries(book_id, filters)
+  statistics(book_id, filters)
+  create_settlement(data)
+ }
+ class ExtraService {
+  create_budget(data)
+  create_plan(data)
+  import_preview(data)
+  import_commit(data)
+ }
+}
+class Database {
+ connect()
+ transaction()
+ snapshot()
+ integrity()
+}
+class Member <<dataclass>> {
+ id
+ book_id
+ user_id
+ roles
+ active
+ can(role)
+}
+class RevisionInput <<dataclass>> {
+ kind
+ cents
+ category_id
+ owner_id
+ occurred_on
+ participants
+ as_dict()
+}
+package "SQLite 持久化模型" {
+ entity books
+ entity members
+ entity entries
+ entity revisions
+ entity grants
+ entity applications
+ entity settlements
+ entity settlement_versions
+ entity budgets
+ entity logs
+}
+Application *-- Database
+Application *-- AuthService
+Application ..> Context : 每次请求创建
+Application ..> MemberService
+Application ..> EntryService
+Application ..> QueryService
+Application ..> ExtraService
+MemberService --> Context
+EntryService --> Context
+QueryService --> Context
+ExtraService --> Context
+Context ..> Member
+EntryService ..> RevisionInput
+Database --> books : schema.sql
+books "1" -- "1..*" members
+books "1" -- "0..*" entries
+entries "1" *-- "1..*" revisions
+entries "1" -- "0..*" grants
+entries "1" -- "0..*" applications
+settlements "1" *-- "1..*" settlement_versions
+books "1" -- "0..*" budgets
+books "1" -- "0..*" logs
+note bottom of Database
+写入使用 BEGIN IMMEDIATE
+校验、业务写入、回执和成功日志一起提交
+end note
+@enduml

@@ -1,0 +1,72 @@
+{
+  "files": [
+    {
+      "file": "shared_ledger/__init__.py",
+      "physical": 3,
+      "code_lines": 1
+    },
+    {
+      "file": "shared_ledger/__main__.py",
+      "physical": 6,
+      "code_lines": 3
+    },
+    {
+      "file": "shared_ledger/application.py",
+      "physical": 206,
+      "code_lines": 189
+    },
+    {
+      "file": "shared_ledger/auth.py",
+      "physical": 104,
+      "code_lines": 85
+    },
+    {
+      "file": "shared_ledger/cli.py",
+      "physical": 72,
+      "code_lines": 61
+    },
+    {
+      "file": "shared_ledger/demo.py",
+      "physical": 107,
+      "code_lines": 96
+    },
+    {
+      "file": "shared_ledger/domain.py",
+      "physical": 194,
+      "code_lines": 125
+    },
+    {
+      "file": "shared_ledger/entries.py",
+      "physical": 342,
+      "code_lines": 309
+    },
+    {
+      "file": "shared_ledger/extras.py",
+      "physical": 191,
+      "code_lines": 172
+    },
+    {
+      "file": "shared_ledger/members.py",
+      "physical": 215,
+      "code_lines": 193
+    },
+    {
+      "file": "shared_ledger/reporting.py",
+      "physical": 347,
+      "code_lines": 316
+    },
+    {
+      "file": "shared_ledger/server.py",
+      "physical": 145,
+      "code_lines": 119
+    },
+    {
+      "file": "shared_ledger/storage.py",
+      "physical": 193,
+      "code_lines": 150
+    }
+  ],
+  "physical": 2125,
+  "code_lines": 1819,
+  "rule": "仅生产 Python，剔除空行、注释和文档字符串；测试与 GUI 静态资源未计入"
+}

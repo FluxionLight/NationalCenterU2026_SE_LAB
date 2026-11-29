@@ -21,6 +21,7 @@ class LedgerServer(ThreadingHTTPServer):
     """Bind explicitly to loopback and support independent concurrent clients."""
 
     daemon_threads = True
+    request_queue_size = 64
 
     def __init__(self, application, port=8765):
         super().__init__(("127.0.0.1", port), partial(Handler, application=application))
@@ -40,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         self.application = application
         super().__init__(*args, **kwargs)
 
-    def log_message(self, _format, *_args):
+    def log_message(self, format, *args):  # pylint: disable=redefined-builtin,unused-argument
         """Do not place invitation query strings or credentials in access logs."""
 
     def _origin(self):
@@ -69,14 +70,14 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def _json(self, status, result):
-        raw = json.dumps(result, ensure_ascii=False).encode("utf-8")
+        raw = json.dumps(result, ensure_ascii=False, sort_keys=True).encode("utf-8")
         self._headers(status, "application/json; charset=utf-8", len(raw))
         self.wfile.write(raw)
 
     def _error(self, error):
         self._json(error.status, public_error(error))
 
-    def do_GET(self):  # noqa: N802 - name required by BaseHTTPRequestHandler
+    def do_GET(self):  # pylint: disable=invalid-name
         """Serve the application shell or an explicit packaged resource."""
         try:
             self._origin()
@@ -84,9 +85,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/health":
                 self._json(200, {"status": "ok", "version": "1.0.0"})
                 return
-            files = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css"}
-            require(path in files, "页面不存在", "not_found", 404)
-            filename = files[path]
+            assets = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css"}
+            require(path in assets, "页面不存在", "not_found", 404)
+            filename = assets[path]
             raw = (STATIC / filename).read_bytes()
             mime = mimetypes.guess_type(filename)[0] or "application/octet-stream"
             self._headers(200, f"{mime}; charset=utf-8", len(raw))
@@ -94,18 +95,20 @@ class Handler(BaseHTTPRequestHandler):
         except BusinessError as error:
             self._error(error)
 
-    def do_POST(self):  # noqa: N802 - name required by BaseHTTPRequestHandler
+    def do_POST(self):  # pylint: disable=invalid-name
         """Translate HTTP requests into the same public service used by tests."""
         try:
+            self.connection.settimeout(15)
+            length = int(self.headers.get("Content-Length", "0"))
+            require(0 < length <= MAX_BODY, "请求内容为空或过大", status=413)
+            raw = self.rfile.read(length)
             self._origin()
             require(
                 self.headers.get("Content-Type", "").split(";")[0] == "application/json",
                 "请求需要 application/json",
                 status=415,
             )
-            length = int(self.headers.get("Content-Length", "0"))
-            require(0 < length <= MAX_BODY, "请求内容为空或过大", status=413)
-            data = json.loads(self.rfile.read(length).decode("utf-8"))
+            data = json.loads(raw.decode("utf-8"))
             require(isinstance(data, dict), "请求必须是 JSON 对象")
             token = self.headers.get("Authorization", "").removeprefix("Bearer ")
             path = urlparse(self.path).path

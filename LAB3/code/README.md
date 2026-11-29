@@ -53,6 +53,7 @@ python -m ruff check shared_ledger tests
 python -m pylint shared_ledger --persistent=n
 python tasks.py count
 python tasks.py zipapp
+python benchmark.py
 ```
 
 构建输出 `dist/` 下的 wheel、源码包和可选 zipapp。wheel 可以安装到新虚拟环境中验证。

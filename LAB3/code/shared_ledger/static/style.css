@@ -14,6 +14,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -104,6 +105,8 @@ h3 { font-size: 15px; margin-bottom: 12px; }
 .metric { font-size: 30px; font-weight: 700; margin: 11px 0 0; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
 .card.hero { background: #16533e; color: white; border-color: #16533e; }
 .hero .muted { color: #b4d5c3; }
+.hero .negative { color: #ffd3cb; }
+progress { accent-color: var(--green); }
 .panel { background: white; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 24px; overflow: hidden; }
 .panel-header { padding: 21px 24px 0; display: flex; align-items: center; justify-content: space-between; }
 .panel-body { padding: 0 24px 23px; }

@@ -1,0 +1,18 @@
+[
+  {
+    "artifact": "wheel",
+    "demo_balance_cents": 15000,
+    "integrity": "ok",
+    "static_assets": 3,
+    "http_health": "ok",
+    "isolated_install": true
+  },
+  {
+    "artifact": "zipapp",
+    "demo_balance_cents": 15000,
+    "integrity": "ok",
+    "static_assets": 3,
+    "http_health": "ok",
+    "isolated_install": true
+  }
+]

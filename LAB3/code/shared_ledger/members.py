@@ -185,6 +185,13 @@ class MemberService:
         successor = None
         if preview["needs_successor"]:
             candidates = preview["candidates"]
+            selected = data.get("successor_id")
+            require(
+                selected is None or selected in {item["member_id"] for item in candidates},
+                "所选成员已不在最高净额候选中，请刷新并重新确认",
+                "conflict",
+                409,
+            )
             successor = (
                 candidates[0]["member_id"] if len(candidates) == 1 else data.get("successor_id")
             )

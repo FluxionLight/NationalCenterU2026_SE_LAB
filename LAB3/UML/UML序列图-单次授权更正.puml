@@ -1,0 +1,48 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+hide footbox
+autonumber
+title UML 序列图｜已结算单次授权更正在代码中的执行
+actor "管理员" as Admin
+actor "被授权成员" as User
+boundary "桌面浏览器" as UI
+control Application as App
+participant EntryService as Entry
+database SQLite as DB
+Admin -> UI : 选择记录和被授权成员
+UI -> App : command(token, grant.create, payload, request_id)
+App -> DB : BEGIN IMMEDIATE，校验当前会话及管理员
+App -> Entry : grant(data)
+Entry -> DB : 核对已结算、修订、被授权者\n写入 grants
+App -> DB : 保存日志与回执，COMMIT
+User -> UI : 填写更正金额和理由
+UI -> App : command(token, grant.use, payload, request_id)
+App -> DB : BEGIN IMMEDIATE，核对会话
+alt 同一请求已成功且当前仍有访问权
+ App -> DB : 读取原回执，结束事务
+ App --> UI : 返回原结果
+else 新请求
+ App -> Entry : correct_settled(data)
+ Entry -> DB : 核对当前成员、lock_version、授权与修订
+ alt 条件不满足
+  App -> DB : ROLLBACK；另存拒绝日志
+  App --> UI : 提示刷新、授权不符或输入错误
+ else 校验通过
+  Entry -> DB : 追加 revisions，更新当前版本\n消耗 grants
+  Entry -> DB : 重算受影响 settlement_versions
+  App -> DB : 写成功日志和请求回执
+  alt 全部成功
+   App -> DB : COMMIT
+   App --> UI : 新余额、新修订和授权已使用
+  else 提交前中断
+   App -> DB : ROLLBACK 整组变更
+   App --> UI : 原请求可重试
+  end
+ end
+end
+note over UI,DB
+演示收入 600 改为 400，支出 450，余额 150 改为 -50
+结算 V1 保留，产生 V2；原记录保持 approved
+end note
+@enduml

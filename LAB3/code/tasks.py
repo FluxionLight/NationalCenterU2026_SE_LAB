@@ -21,11 +21,14 @@ def source_count() -> dict:
         physical = content.splitlines()
         ignored = set()
         for node in ast.walk(ast.parse(content)):
-            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-                if node.body and isinstance(node.body[0], ast.Expr):
-                    value = node.body[0].value
-                    if isinstance(value, ast.Constant) and isinstance(value.value, str):
-                        ignored.update(range(node.body[0].lineno, node.body[0].end_lineno + 1))
+            if (
+                isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+                and node.body
+                and isinstance(node.body[0], ast.Expr)
+            ):
+                value = node.body[0].value
+                if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                    ignored.update(range(node.body[0].lineno, node.body[0].end_lineno + 1))
         meaningful = set()
         for token in tokenize.generate_tokens(StringIO(content).readline):
             if token.type not in {

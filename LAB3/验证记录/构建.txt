@@ -1,0 +1,152 @@
+* Getting build dependencies for sdist...
+running egg_info
+writing shared_ledger_lab.egg-info\PKG-INFO
+writing dependency_links to shared_ledger_lab.egg-info\dependency_links.txt
+writing entry points to shared_ledger_lab.egg-info\entry_points.txt
+writing top-level names to shared_ledger_lab.egg-info\top_level.txt
+reading manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+* Building sdist...
+running sdist
+running egg_info
+writing shared_ledger_lab.egg-info\PKG-INFO
+writing dependency_links to shared_ledger_lab.egg-info\dependency_links.txt
+writing entry points to shared_ledger_lab.egg-info\entry_points.txt
+writing top-level names to shared_ledger_lab.egg-info\top_level.txt
+reading manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+running check
+creating shared_ledger_lab-1.0.0
+creating shared_ledger_lab-1.0.0\shared_ledger
+creating shared_ledger_lab-1.0.0\shared_ledger\static
+creating shared_ledger_lab-1.0.0\shared_ledger_lab.egg-info
+creating shared_ledger_lab-1.0.0\tests
+copying files to shared_ledger_lab-1.0.0...
+copying MANIFEST.in -> shared_ledger_lab-1.0.0
+copying README.md -> shared_ledger_lab-1.0.0
+copying benchmark.py -> shared_ledger_lab-1.0.0
+copying pyproject.toml -> shared_ledger_lab-1.0.0
+copying requirements-dev.txt -> shared_ledger_lab-1.0.0
+copying tasks.py -> shared_ledger_lab-1.0.0
+copying shared_ledger\__init__.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\__main__.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\application.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\auth.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\cli.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\demo.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\domain.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\entries.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\extras.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\members.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\reporting.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\schema.sql -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\server.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\storage.py -> shared_ledger_lab-1.0.0\shared_ledger
+copying shared_ledger\static\app.js -> shared_ledger_lab-1.0.0\shared_ledger\static
+copying shared_ledger\static\index.html -> shared_ledger_lab-1.0.0\shared_ledger\static
+copying shared_ledger\static\style.css -> shared_ledger_lab-1.0.0\shared_ledger\static
+copying shared_ledger_lab.egg-info\PKG-INFO -> shared_ledger_lab-1.0.0\shared_ledger_lab.egg-info
+copying shared_ledger_lab.egg-info\SOURCES.txt -> shared_ledger_lab-1.0.0\shared_ledger_lab.egg-info
+copying shared_ledger_lab.egg-info\dependency_links.txt -> shared_ledger_lab-1.0.0\shared_ledger_lab.egg-info
+copying shared_ledger_lab.egg-info\entry_points.txt -> shared_ledger_lab-1.0.0\shared_ledger_lab.egg-info
+copying shared_ledger_lab.egg-info\top_level.txt -> shared_ledger_lab-1.0.0\shared_ledger_lab.egg-info
+copying tests\test_http.py -> shared_ledger_lab-1.0.0\tests
+copying tests\test_workflows.py -> shared_ledger_lab-1.0.0\tests
+Writing shared_ledger_lab-1.0.0\setup.cfg
+Creating tar archive
+removing 'shared_ledger_lab-1.0.0' (and everything under it)
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+running egg_info
+writing shared_ledger_lab.egg-info\PKG-INFO
+writing dependency_links to shared_ledger_lab.egg-info\dependency_links.txt
+writing entry points to shared_ledger_lab.egg-info\entry_points.txt
+writing top-level names to shared_ledger_lab.egg-info\top_level.txt
+reading manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build\lib\shared_ledger
+copying shared_ledger\application.py -> build\lib\shared_ledger
+copying shared_ledger\auth.py -> build\lib\shared_ledger
+copying shared_ledger\cli.py -> build\lib\shared_ledger
+copying shared_ledger\demo.py -> build\lib\shared_ledger
+copying shared_ledger\domain.py -> build\lib\shared_ledger
+copying shared_ledger\entries.py -> build\lib\shared_ledger
+copying shared_ledger\extras.py -> build\lib\shared_ledger
+copying shared_ledger\members.py -> build\lib\shared_ledger
+copying shared_ledger\reporting.py -> build\lib\shared_ledger
+copying shared_ledger\server.py -> build\lib\shared_ledger
+copying shared_ledger\storage.py -> build\lib\shared_ledger
+copying shared_ledger\__init__.py -> build\lib\shared_ledger
+copying shared_ledger\__main__.py -> build\lib\shared_ledger
+running egg_info
+writing shared_ledger_lab.egg-info\PKG-INFO
+writing dependency_links to shared_ledger_lab.egg-info\dependency_links.txt
+writing entry points to shared_ledger_lab.egg-info\entry_points.txt
+writing top-level names to shared_ledger_lab.egg-info\top_level.txt
+reading manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger_lab.egg-info\SOURCES.txt'
+copying shared_ledger\schema.sql -> build\lib\shared_ledger
+creating build\lib\shared_ledger\static
+copying shared_ledger\static\app.js -> build\lib\shared_ledger\static
+copying shared_ledger\static\index.html -> build\lib\shared_ledger\static
+copying shared_ledger\static\style.css -> build\lib\shared_ledger\static
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\shared_ledger
+copying build\lib\shared_ledger\application.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\auth.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\cli.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\demo.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\domain.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\entries.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\extras.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\members.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\reporting.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\schema.sql -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\server.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+creating build\bdist.win-amd64\wheel\shared_ledger\static
+copying build\lib\shared_ledger\static\app.js -> build\bdist.win-amd64\wheel\.\shared_ledger\static
+copying build\lib\shared_ledger\static\index.html -> build\bdist.win-amd64\wheel\.\shared_ledger\static
+copying build\lib\shared_ledger\static\style.css -> build\bdist.win-amd64\wheel\.\shared_ledger\static
+copying build\lib\shared_ledger\storage.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\__init__.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\__main__.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+running install_egg_info
+Copying shared_ledger_lab.egg-info to build\bdist.win-amd64\wheel\.\shared_ledger_lab-1.0.0-py3.14.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\shared_ledger_lab-1.0.0.dist-info\WHEEL
+creating 'F:\\CLASSES\\SE\\NationalCenterU2026_SE_LAB\\LAB3\\code\\dist\\.tmp-1kqjriyv\\shared_ledger_lab-1.0.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'shared_ledger/__init__.py'
+adding 'shared_ledger/__main__.py'
+adding 'shared_ledger/application.py'
+adding 'shared_ledger/auth.py'
+adding 'shared_ledger/cli.py'
+adding 'shared_ledger/demo.py'
+adding 'shared_ledger/domain.py'
+adding 'shared_ledger/entries.py'
+adding 'shared_ledger/extras.py'
+adding 'shared_ledger/members.py'
+adding 'shared_ledger/reporting.py'
+adding 'shared_ledger/schema.sql'
+adding 'shared_ledger/server.py'
+adding 'shared_ledger/storage.py'
+adding 'shared_ledger/static/app.js'
+adding 'shared_ledger/static/index.html'
+adding 'shared_ledger/static/style.css'
+adding 'shared_ledger_lab-1.0.0.dist-info/METADATA'
+adding 'shared_ledger_lab-1.0.0.dist-info/WHEEL'
+adding 'shared_ledger_lab-1.0.0.dist-info/entry_points.txt'
+adding 'shared_ledger_lab-1.0.0.dist-info/top_level.txt'
+adding 'shared_ledger_lab-1.0.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built shared_ledger_lab-1.0.0.tar.gz and shared_ledger_lab-1.0.0-py3-none-any.whl

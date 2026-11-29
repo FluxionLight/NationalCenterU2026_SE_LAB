@@ -1,0 +1,53 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+hide footbox
+autonumber
+title UML 序列图｜退出与接任的当前实现
+actor "退出者" as User
+boundary "桌面浏览器" as UI
+control Application as App
+participant MemberService as Service
+database SQLite as DB
+User -> UI : 打开退出确认
+UI -> App : query(exit_preview)
+App -> Service : exit_preview(book_id)
+Service -> DB : 当前成员、其他管理员、有效收支与参与分摊
+Service --> UI : 返回最高净额候选与未完成事项
+opt 最高净额并列
+ User -> UI : 从并列候选中选定接任人
+end
+User -> UI : 确认退出
+UI -> App : member.leave + request_id + successor_id
+App -> DB : BEGIN IMMEDIATE，核对会话与请求
+alt 同一退出请求已成功
+ App --> UI : 只返回本人退出回执
+else 新请求
+ App -> Service : leave(data)
+ Service -> DB : 重读成员、权限、待决事项和净额
+ alt 所选者不再符合条件
+  App -> DB : ROLLBACK
+  App --> UI : 提示刷新并重新确认
+ else 无人接任或本人有待决事项
+  App -> DB : ROLLBACK
+  App --> UI : 解释当前无法退出的原因
+ else 可以退出
+  Service -> DB : 撤销当前成员资格\n若为最后管理员则赋予接任者 admin
+  App -> DB : 写日志、候选依据和退出回执
+  alt 所有写入成功
+   App -> DB : COMMIT
+   App --> UI : 返回账本列表
+  else 提交前失败
+   App -> DB : ROLLBACK 成员及角色变更
+  end
+ end
+end
+User -> App : 从旧页面读取原账本
+App -> DB : 读取当前有效成员关系
+App --> User : 403 拒绝访问
+note over Service,DB
+历史收支、分摊、结算和成员标识保留
+净额=已审核归属收入-参与费用应分摊额
+唯一最高者自动接任，最高净额可为负
+end note
+@enduml
