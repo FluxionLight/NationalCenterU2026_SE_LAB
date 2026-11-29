@@ -6,7 +6,7 @@
 
 ## 需求来源
 
-[需求说明](requirements.md)继续沿用 REQ 编号和 INT、REV、EXT 来源编号。原始访谈、补充沟通、首次生成及审查记录保存在[统一整理前的原始沟通文件](https://github.com/FluxionLight/NationalCenterU2026_SE_LAB/blob/dc582b768e56f5433feda1f31120529c6c94b758/chat.txt)。来源编号据此查阅，不把历史生成内容改写成新的人工确认。
+[需求说明](requirements.md)继续沿用 REQ 编号和 INT、REV、EXT 来源编号。原始访谈、补充沟通、首次生成及审查记录保存在[统一整理前的原始沟通文件](https://github.com/FluxionLight/NationalCenterU2026_SE_LAB/blob/dc582b768e56f5433feda1f31120529c6c94b758/chat.txt)，可按来源编号追溯。
 
 资金核查来源 EXT-ALIPAY-01 至 07 见[接口核查](alipay-integration.md)及 `evidence/`。
 
@@ -41,3 +41,7 @@ git log --all --oneline
 ## 前后端目录拆分
 
 按用户要求，前端页面、样式与脚本单独维护在 `frontend/`，后端服务、测试与性能工具集中在 `backend/`。根目录 `run.py` 和 `启动.cmd` 提供统一启动入口。打包配置在构建阶段加入前端资源，已安装版本和便携版本继续独立运行。原有 Git 提交和固定标签保持不变。
+
+## 报告与审阅记录
+
+报告以 Markdown 保存，AI 初稿对应 `02fc59e`。随后保留报告的人工修改，再根据代码已完成人工审阅的情况更新文档，并参考用户的笔记语风改写正文。
