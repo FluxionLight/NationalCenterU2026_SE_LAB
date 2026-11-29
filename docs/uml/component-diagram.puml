@@ -6,8 +6,8 @@ skinparam componentBackgroundColor #F2F7F3
 skinparam componentBorderColor #366251
 skinparam ArrowColor #366251
 title UML 组件图｜桌面浏览器与本地 Python 应用
-component "桌面浏览器\nstatic/index.html + app.js + style.css" as Browser
-component "本机 HTTP 服务\nserver.py / LedgerServer" as HTTP
+component "前端（frontend/）\nindex.html + app.js + style.css" as Browser
+component "后端（backend/）\nserver.py / LedgerServer" as HTTP
 component "认证与会话\nauth.py" as Auth
 component "业务接口与幂等回执\napplication.py" as API
 package "九个业务模块" {

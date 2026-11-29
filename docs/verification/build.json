@@ -1,48 +1,53 @@
 {
-  "verified_at": "2026-11-29T13:22:56+08:00",
-  "project_root": "F:/CLASSES/SE",
+  "verified_at": "2026-11-29T05:45:19+00:00",
   "distribution": "shared-ledger",
   "version": "1.0.0",
-  "built_with": {
-    "build": "1.6.1",
-    "setuptools": "84.2.1",
-    "wheel": "0.48.0"
+  "source_layout": {
+    "backend": "backend/shared_ledger",
+    "frontend": "frontend"
   },
   "artifacts": [
     {
       "name": "shared-ledger.pyz",
-      "bytes": 47563,
-      "sha256": "7f5cd727bc80dc54c95c911041d220388b88420608431e8d919b33461fd89bab"
+      "bytes": 47619,
+      "sha256": "b8eb94a57328377371598017dc07e36ef243b830c9b6d36cbcce23cb8b85604a"
     },
     {
       "name": "shared_ledger-1.0.0-py3-none-any.whl",
-      "bytes": 52141,
-      "sha256": "14ef1c8b0213613b2ef85cc4fe30a51b45dc3320717040853e471a5b5db4357b"
+      "bytes": 52456,
+      "sha256": "213cb5e6ee64ce525f06ebf73b3dd977538f780609e467994ac3481739a60c21"
     },
     {
       "name": "shared_ledger-1.0.0.tar.gz",
-      "bytes": 925660,
-      "sha256": "3447f362db95dc86dba2e62fd7ca582c806fa80dbed704db9985099f0875b95e"
+      "bytes": 933651,
+      "sha256": "836c0cf171677825cd04a63cedb0c2b767462cb002f5aed5e6f0f940a4431c79"
     }
   ],
   "package_files_match_source": true,
-  "sdist_includes_tests_tools_and_architecture": true,
+  "sdist_rebuilt_outside_source": true,
   "wheel_installed_outside_source": {
-    "resources": {
+    "resources_match_frontend": {
       "/": 509,
       "/app.js": 38880,
-      "/style.css": 9782,
-      "/health": 36
+      "/style.css": 9782
     },
     "demo_book_count": 1,
     "integrity": "ok"
   },
   "zipapp_run_outside_source": {
-    "resources": {
+    "resources_match_frontend": {
       "/": 509,
       "/app.js": 38880,
-      "/style.css": 9782,
-      "/health": 36
+      "/style.css": 9782
+    },
+    "demo_book_count": 1,
+    "integrity": "ok"
+  },
+  "source_launcher_outside_working_directory": {
+    "resources_match_frontend": {
+      "/": 509,
+      "/app.js": 38880,
+      "/style.css": 9782
     },
     "demo_book_count": 1,
     "integrity": "ok"

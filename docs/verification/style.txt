@@ -1,7 +1,7 @@
-$ python -m ruff check shared_ledger tests tasks.py benchmark.py tools
+$ python -m ruff check backend run.py tasks.py tools
 All checks passed!
 
-$ python -m pylint shared_ledger --persistent=n
+$ python -m pylint backend/shared_ledger --persistent=n
 
 ------------------------------------
 Your code has been rated at 10.00/10

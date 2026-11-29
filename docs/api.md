@@ -1,6 +1,6 @@
 # 本机 HTTP 接口
 
-默认基址为 `http://127.0.0.1:8765`。接口以当前 `server.py` 与 `application.py` 为准，仅供访问同一本机服务的客户端使用。
+默认基址为 `http://127.0.0.1:8765`。接口以 `backend/shared_ledger/` 下的 `server.py` 与 `application.py` 为准，前端位于 `frontend/`，通过同源 JSON 请求访问后端。
 
 ## 传输与认证
 
@@ -49,7 +49,7 @@
 }
 ```
 
-金额字段使用十进制文本，例如 `"12.50"`。版本相关请求提交当前版本号。完整参数示例见[业务测试](../tests/test_workflows.py)与[界面调用](../shared_ledger/static/app.js)，二者调用相同入口。
+金额字段使用十进制文本，例如 `"12.50"`。版本相关请求提交当前版本号。完整参数示例见[业务测试](../backend/tests/test_workflows.py)与[界面调用](../frontend/app.js)，二者调用相同入口。
 
 ## 查询
 

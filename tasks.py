@@ -4,19 +4,22 @@ import argparse
 import ast
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 import tokenize
 import zipapp
 from io import StringIO
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent
+BACKEND = ROOT / "backend"
 
 
 def source_count() -> dict:
     """Count production Python only, excluding comments, blanks and docstrings."""
     files = []
-    for path in sorted((ROOT / "shared_ledger").rglob("*.py")):
+    for path in sorted((BACKEND / "shared_ledger").rglob("*.py")):
         content = path.read_text(encoding="utf-8")
         physical = content.splitlines()
         ignored = set()
@@ -66,10 +69,14 @@ def archive() -> Path:
     with tempfile.TemporaryDirectory() as temporary:
         staging = Path(temporary)
         shutil.copytree(
-            ROOT / "shared_ledger",
+            BACKEND / "shared_ledger",
             staging / "shared_ledger",
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
+        assets = staging / "shared_ledger" / "static"
+        assets.mkdir()
+        for name in ("index.html", "app.js", "style.css"):
+            shutil.copy2(ROOT / "frontend" / name, assets / name)
         zipapp.create_archive(staging, destination, main="shared_ledger.cli:main", compressed=True)
     return destination
 
@@ -77,12 +84,19 @@ def archive() -> Path:
 def main():
     """Print machine-readable counts or create a launchable archive."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("task", choices=["count", "zipapp"])
+    parser.add_argument("task", choices=["count", "zipapp", "test"])
     choice = parser.parse_args().task
     if choice == "count":
         print(json.dumps(source_count(), ensure_ascii=False, indent=2))
-    else:
+    elif choice == "zipapp":
         print(archive())
+    else:
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+            cwd=BACKEND,
+            check=False,
+        )
+        sys.exit(result.returncode)
 
 
 if __name__ == "__main__":

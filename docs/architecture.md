@@ -8,7 +8,7 @@
 
 | 层次 | 文件 | 职责 |
 | --- | --- | --- |
-| 界面 | `shared_ledger/static/` | 导航、表单、自定义金额键盘和结果展示 |
+| 界面 | `frontend/` | 导航、表单、自定义金额键盘和结果展示 |
 | 本机传输 | `server.py` | HTTP、来源校验、请求大小限制和静态资源 |
 | 应用入口 | `application.py` | 命令白名单、会话验证、请求回执和日志 |
 | 身份认证 | `auth.py` | 注册、密码校验和会话有效期 |
@@ -18,7 +18,7 @@
 | 扩展业务 | `extras.py` | 预算、存钱计划和 CSV 导入 |
 | 领域与存储 | `domain.py`、`storage.py`、`schema.sql` | 金额与状态规则、事务及数据库约束 |
 
-上述 Python 文件位于 `shared_ledger/`。组件图中虚线表示尚未实现的支付宝资金适配，当前没有相应网络调用。
+上述 Python 文件位于 `backend/shared_ledger/`，测试位于 `backend/tests/`。根目录 `run.py` 提供统一启动入口，前端以 `/api/*` JSON 请求调用后端。源码运行时后端直接读取 `frontend/`；wheel 与 zipapp 在构建时加入界面资源，安装后无需原始源码目录。组件图中虚线表示尚未实现的支付宝资金适配，当前没有相应网络调用。
 
 ## 主要数据关系
 
@@ -31,7 +31,7 @@
 - `budgets` 的账本与月份组合唯一，数据库触发器拒绝修改或删除预算。`plans` 保存目标和统计期间。
 - `imports` 以账本、来源、来源编号去重。`requests` 以用户与请求编号保存幂等回执。`logs` 记录成功或拒绝操作。
 
-完整字段与外键以 [`schema.sql`](../shared_ledger/schema.sql) 为准。数据库启用外键与 WAL，写入使用 `BEGIN IMMEDIATE`。
+完整字段与外键以 [`schema.sql`](../backend/shared_ledger/schema.sql) 为准。数据库启用外键与 WAL，写入使用 `BEGIN IMMEDIATE`。
 
 ## 记录状态
 
@@ -65,7 +65,7 @@
 
 ## 当前界面
 
-当前界面由 `shared_ledger/static/index.html`、`app.js`、`style.css` 直接实现。旧安卓画板已从当前目录移除，原文件仍在 Git 历史中。
+当前界面由 `frontend/index.html`、`frontend/app.js`、`frontend/style.css` 实现，独立于后端源码维护。旧安卓画板已从当前目录移除，原文件仍在 Git 历史中。
 
 ![自定义金额键盘](screenshots/amount-keypad.jpg)
 

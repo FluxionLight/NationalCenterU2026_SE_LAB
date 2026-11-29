@@ -1,5 +1,5 @@
-include README.md requirements-dev.txt tasks.py benchmark.py 启动.cmd
-recursive-include tests *.py
-recursive-include shared_ledger *.py *.sql *.html *.js *.css
+include README.md requirements-dev.txt tasks.py run.py 启动.cmd
+recursive-include backend *.py *.sql *.md
+recursive-include frontend *.html *.js *.css *.md
 recursive-include tools *.py
 recursive-include docs *.md *.json *.puml *.png *.jpg *.txt

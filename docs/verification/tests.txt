@@ -48,6 +48,6 @@ test_withdraw_edit_and_resubmit (test_workflows.WorkflowTests.test_withdraw_edit
 test_wrong_recipient_and_self_grant_are_forbidden (test_workflows.WorkflowTests.test_wrong_recipient_and_self_grant_are_forbidden) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 8.067s
+Ran 48 tests in 8.178s
 
 OK

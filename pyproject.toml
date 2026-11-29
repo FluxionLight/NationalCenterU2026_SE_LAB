@@ -18,14 +18,19 @@ Repository = "https://github.com/FluxionLight/NationalCenterU2026_SE_LAB"
 shared-ledger = "shared_ledger.cli:main"
 
 [tool.setuptools.package-data]
-shared_ledger = ["static/*", "schema.sql"]
+shared_ledger = ["schema.sql"]
+
+[tool.setuptools.cmdclass]
+build_py = "build_support.FrontendBuild"
 
 [tool.setuptools.packages.find]
+where = ["backend"]
 include = ["shared_ledger*"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+src = ["backend"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

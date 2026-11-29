@@ -9,11 +9,13 @@
 | 邀请链接最多成功加入一人，失败不消耗 | `members.py`、`invites` |
 | 退出保留数据，最后管理员按净额接任，并列由退出者选 | `members.py`、`reporting.py` |
 | 已结算记录取得管理员单次授权后更正 | `entries.py`、`grants` |
-| 单笔 0 至 20000 元，最多两位小数，自定义键盘与后端双重校验 | `domain.py`、`static/app.js` |
+| 单笔 0 至 20000 元，最多两位小数，自定义键盘与后端双重校验 | `domain.py`、`frontend/app.js` |
 | 月度预算创建后不修改 | `extras.py`、`schema.sql` |
 | 成功与拒绝操作均可追溯，重复提交及旧版本操作受控 | `application.py`、`storage.py` |
 
 ## 当前实现取舍
+
+上表 Python 文件位于 `backend/shared_ledger/`。浏览器代码单独位于 `frontend/`，通过 HTTP JSON 接口调用后端，由统一入口提供同源访问。
 
 以下是当前程序采用的方案，尚未收到用户逐项确认。需求说明中的“待确认”不因代码已经存在而自动变为“已确认”。
 

@@ -8,6 +8,7 @@ from functools import partial
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
+from pathlib import Path
 from urllib.parse import urlparse
 
 from shared_ledger.domain import BusinessError, public_error, require
@@ -15,6 +16,8 @@ from shared_ledger.domain import BusinessError, public_error, require
 LOGGER = logging.getLogger(__name__)
 MAX_BODY = 1_000_000
 STATIC = files("shared_ledger").joinpath("static")
+if not STATIC.is_dir():
+    STATIC = Path(__file__).resolve().parents[2] / "frontend"
 
 
 class LedgerServer(ThreadingHTTPServer):

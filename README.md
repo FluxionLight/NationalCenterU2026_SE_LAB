@@ -9,7 +9,7 @@
 在项目根目录执行：
 
 ```powershell
-python -m shared_ledger serve --open
+python run.py serve --open
 ```
 
 Windows 也可以双击 `启动.cmd`。默认访问地址是 `http://127.0.0.1:8765`，数据库默认保存在用户目录的 `.shared-ledger/ledger.db`。正常使用从注册账号、创建账本开始。
@@ -17,8 +17,8 @@ Windows 也可以双击 `启动.cmd`。默认访问地址是 `http://127.0.0.1:8
 需要演示数据时，指定一个空数据库：
 
 ```powershell
-python -m shared_ledger --db ./data/demo.db demo
-python -m shared_ledger --db ./data/demo.db serve --open
+python run.py --db ./data/demo.db demo
+python run.py --db ./data/demo.db serve --open
 ```
 
 `--db` 写在子命令前。演示账号为 `zhou`、`lin`、`xuyan`，密码均为 `Travel2026!`。`demo` 只接受空数据库，不覆盖已有账目。每个浏览器标签页独立保存登录会话，可分别登录三类角色。
@@ -48,7 +48,7 @@ python -m shared_ledger --db ./data/demo.db serve --open
 自动化测试无需安装第三方依赖：
 
 ```powershell
-python -m unittest discover -s tests -v
+python tasks.py test
 ```
 
 构建和代码检查工具安装到虚拟环境：
@@ -56,8 +56,8 @@ python -m unittest discover -s tests -v
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python -m ruff check shared_ledger tests tasks.py benchmark.py tools
-.\.venv\Scripts\python -m pylint shared_ledger --persistent=n
+.\.venv\Scripts\python -m ruff check backend run.py tasks.py tools
+.\.venv\Scripts\python -m pylint backend/shared_ledger --persistent=n
 .\.venv\Scripts\python -m build --no-isolation
 python tasks.py count
 python tasks.py zipapp
@@ -72,14 +72,18 @@ shared-ledger --db ./data/installed.db serve --port 8766
 python dist/shared-ledger.pyz --db ./data/archive.db check
 ```
 
-`python benchmark.py` 使用独立临时数据库，运行单账本 1000 条记录、20 客户端的本机 HTTP 性能测试。测试数据不写入正常账本。已有实测基线与复现方法见[验证说明](docs/verification/README.md)。
+`python backend/benchmark.py` 使用独立临时数据库，运行单账本 1000 条记录、20 客户端的本机 HTTP 性能测试。测试数据不写入正常账本。已有实测基线与复现方法见[验证说明](docs/verification/README.md)。
 
 ## 项目目录
 
 ```text
 SE/
-├── shared_ledger/       # 业务代码、数据库结构和浏览器界面
-├── tests/               # 业务与 HTTP 自动化测试
+├── frontend/            # HTML、CSS、JavaScript 界面
+├── backend/
+│   ├── shared_ledger/   # Python 业务服务、HTTP 接口与数据库结构
+│   ├── tests/           # 业务与 HTTP 自动化测试
+│   ├── build_support.py # 构建时打包前端资源
+│   └── benchmark.py     # 性能测试
 ├── tools/               # UML 渲染工具
 ├── docs/                # 需求、架构、决策、接口与开发记录
 │   ├── uml/             # 一套 PlantUML 源文件与对应图片
@@ -89,9 +93,11 @@ SE/
 ├── pyproject.toml       # 包信息、构建及代码风格配置
 ├── requirements-dev.txt # 开发工具版本
 ├── tasks.py             # 源码统计及 zipapp 构建
-├── benchmark.py         # 性能测试
+├── run.py               # 从根目录启动后端及界面
 └── 启动.cmd             # Windows 启动入口
 ```
+
+前端通过 `/api/*` JSON 接口访问后端，开发时编辑 `frontend/` 后刷新页面即可。统一启动入口会提供前端页面和后端接口；构建产物内自动包含所需前端资源，源码目录只保留一份。[前端说明](frontend/README.md)与[后端说明](backend/README.md)分别介绍两个目录的职责。
 
 设计图、文档和代码均按同一个项目维护。早期课程报告、安卓静态界面稿和原始沟通记录通过原有提交及标签追溯，当前目录不再保存重复副本，见[版本与资料追溯](docs/history.md)。
 
