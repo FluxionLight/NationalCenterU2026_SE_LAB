@@ -30,6 +30,7 @@ copying benchmark.py -> shared_ledger_lab-1.0.0
 copying pyproject.toml -> shared_ledger_lab-1.0.0
 copying requirements-dev.txt -> shared_ledger_lab-1.0.0
 copying tasks.py -> shared_ledger_lab-1.0.0
+copying ����.cmd -> shared_ledger_lab-1.0.0
 copying shared_ledger\__init__.py -> shared_ledger_lab-1.0.0\shared_ledger
 copying shared_ledger\__main__.py -> shared_ledger_lab-1.0.0\shared_ledger
 copying shared_ledger\application.py -> shared_ledger_lab-1.0.0\shared_ledger
@@ -125,7 +126,7 @@ running install_egg_info
 Copying shared_ledger_lab.egg-info to build\bdist.win-amd64\wheel\.\shared_ledger_lab-1.0.0-py3.14.egg-info
 running install_scripts
 creating build\bdist.win-amd64\wheel\shared_ledger_lab-1.0.0.dist-info\WHEEL
-creating 'F:\\CLASSES\\SE\\NationalCenterU2026_SE_LAB\\LAB3\\code\\dist\\.tmp-1kqjriyv\\shared_ledger_lab-1.0.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+creating 'F:\\CLASSES\\SE\\NationalCenterU2026_SE_LAB\\LAB3\\code\\dist\\.tmp-lnobtd8c\\shared_ledger_lab-1.0.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
 adding 'shared_ledger/__init__.py'
 adding 'shared_ledger/__main__.py'
 adding 'shared_ledger/application.py'
