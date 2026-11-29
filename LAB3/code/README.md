@@ -39,7 +39,11 @@ python -m shared_ledger --db ./data/demo.db serve --open
 
 实验二未定的规则在本版作以下实现选择。支出按参与人均分，尾差按成员 ID 排序逐分分配。最后成员退出或本人尚有待审记录及更正申请时，先处理再退出。管理员暂不允许给自己授权，已结算直接更正只开放金额。类别可停用，历史引用保留。日志保存至本地数据库被使用者移除为止。上述取舍供后续人工审阅。
 
-外部自动账单、第三方资金及安卓原生能力等待接口确认。本版实现本地 CSV 辅助记账和账面结算。实验三允许实现与实验二不同，本版采用桌面浏览器界面，保留九个业务模块。
+真实资金侧的目标平台为支付宝小荷包。2026-11-29 已核实官方共享资金及校园小荷包接口定义，当前已确认用户尚未开通相关产品。企业因公付和校园接口用于本项目个人多人小荷包的适用性需进一步确认，生产资金接口尚未联调。当前可运行能力为本地 CSV 辅助记账和账面结算。
+
+支付宝平台承担实际资金保管和操作，本地 SQLite 保存账务、审核、修订和对账资料。账面余额与未来的平台可用余额分别追溯。已结算授权更正更新本地记录与结算版本，实际退款或转出依据获准接口的最终结果。开通后还需完成账户授权、流水映射、验签去重、超时查询和恢复对账。
+
+接口核查摘要随本文件末尾提供，完整证据见仓库 `docs/支付宝小荷包接口核查.md`。实验三采用桌面浏览器界面，保留原有九个模块。
 
 ## 构建与检查
 
@@ -80,3 +84,13 @@ shared-ledger --db ./installed-demo.db serve --port 8766
 | 桌面操作界面 | `static/` |
 
 运行日志和测试数据不进入 Git。`tests/` 覆盖权限、并发、重复操作、负余额、预算限制、导入和 HTTP 入口。实验报告记录实测结果及 AI 辅助过程。
+
+
+## 小荷包接入状态与官方来源
+
+已存在的接口定义包括共享资金账户详情 `alipay.fund.jointaccount.detail.query`、因公付账单查询 `alipay.fund.jointaccount.bill.query` 和校园小荷包咨询 `alipay.fund.jointaccount.school.account.consult`。其中企业签约文档要求联系支付宝分配场景码。取得实际获准产品和个人多人账户的授权范围后，再实施资金适配与联调。
+
+- [官方账户详情文档](https://github.com/alipay/alipay-sdk-java-all/blob/master/v3/docs/AlipayFundJointaccountDetailApi.md)
+- [官方因公付账单文档](https://github.com/alipay/alipay-sdk-java-all/blob/master/v3/docs/AlipayFundJointaccountBillApi.md)
+- [官方企业签约查询文档](https://github.com/alipay/alipay-sdk-java-all/blob/master/v3/docs/AlipayFundJointaccountSignApi.md)
+- [校园小荷包请求定义](https://github.com/alipay/alipay-sdk-java-all/blob/d240ec1a721da69d16f3b3d853efc5732c25712f/v2/src/main/java/com/alipay/api/request/AlipayFundJointaccountSchoolAccountConsultRequest.java)

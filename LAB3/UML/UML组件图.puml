@@ -23,6 +23,8 @@ package "九个业务模块" {
 }
 component "请求上下文与事务\nstorage.py / Context / Database" as DB
 database "SQLite 文件\n外键、唯一索引、WAL" as SQLite
+component "小荷包资金适配器\n接入规划，待场景确认与开通" as Funds
+cloud "支付宝小荷包（目标真实资金侧）\n共享资金与校园相关接口已核实" as Alipay
 Browser --> HTTP : 同一本机服务的 HTTP / JSON
 HTTP --> Auth : 注册、登录、退出
 HTTP --> API : Bearer 会话、请求编号
@@ -46,9 +48,13 @@ Budget --> DB
 Plan --> DB
 Log --> DB
 DB --> SQLite
+API ..> Funds : 获准后适配授权、同步与资金订单
+Funds ..> Alipay : 平台查询、用户确认及验签对账
 legend bottom
 服务监听 127.0.0.1，支持本机多账号会话
 CSV 为用户授权的本地账单，第三方资金接口待确认
 从安卓设计调整为桌面浏览器，保留原有九个模块
+小荷包资金适配处于规划，用户尚未开通相关产品
+本地账面余额与未来平台可用余额分别追溯
 endlegend
 @enduml

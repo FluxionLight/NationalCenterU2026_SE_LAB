@@ -24,11 +24,11 @@ component "集中式后端（设计初稿）" as Backend {
     component "自动记账\n授权来源、映射、去重" as Import
     component "操作日志\n操作结果与前后版本" as Log
   }
-  component "第三方适配接口\n能力待验证" as Adapter
+  component "小荷包资金适配接口\n待场景确认与产品开通" as Adapter
 }
 
 database "共享账务存储\n本地事务与版本条件" as DB
-cloud "外部数据或资金平台\n来源和能力待确认" as External
+cloud "支付宝小荷包（目标资金平台）\n已查到共享资金及校园相关接口\n个人多人场景权限待核实" as External
 
 App --> API : 查询及业务命令
 API --> Core : 校验权限后路由
@@ -42,7 +42,7 @@ Import --> Ledger : 复用校验和入账流程
 Import ..> Adapter : 授权后的数据来源
 Settlement ..> Adapter : 资金操作能力待确认
 Savings ..> Adapter : 计划相关能力待确认
-Adapter ..> External : 接口待验证
+Adapter ..> External : 获准后绑定账户、验签及对账
 
 Audit ..> Log : 记录授权及更正结果
 Member ..> Log : 记录入组、退出及接任
@@ -51,5 +51,7 @@ legend bottom
 已确认的本地写入规则在同一后端和事务边界内协调
 邀请消耗与入组、退出与接任、更正与授权消耗需一起生效
 接口层做访问校验，写事务内复核当前角色、权限及记录版本
+2026.11.29 技术核查后补充，小荷包资金接入仍待适配与开通
+平台订单结果与本地账面修订分别保存并核对
 endlegend
 @enduml

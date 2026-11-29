@@ -116,4 +116,9 @@ note bottom of Database
 写入使用 BEGIN IMMEDIATE
 校验、业务写入、回执和成功日志一起提交
 end note
+legend bottom
+当前类图展示本地账务实现
+目标真实资金侧为支付宝小荷包，资金适配处于规划
+平台流水与本地修订后续通过外部账户和流水标识关联
+endlegend
 @enduml
