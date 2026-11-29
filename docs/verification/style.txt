@@ -1,0 +1,7 @@
+$ python -m ruff check shared_ledger tests tasks.py benchmark.py tools
+All checks passed!
+
+$ python -m pylint shared_ledger --persistent=n
+
+------------------------------------
+Your code has been rated at 10.00/10

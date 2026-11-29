@@ -1,0 +1,50 @@
+{
+  "verified_at": "2026-11-29T13:22:56+08:00",
+  "project_root": "F:/CLASSES/SE",
+  "distribution": "shared-ledger",
+  "version": "1.0.0",
+  "built_with": {
+    "build": "1.6.1",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "artifacts": [
+    {
+      "name": "shared-ledger.pyz",
+      "bytes": 47563,
+      "sha256": "7f5cd727bc80dc54c95c911041d220388b88420608431e8d919b33461fd89bab"
+    },
+    {
+      "name": "shared_ledger-1.0.0-py3-none-any.whl",
+      "bytes": 52141,
+      "sha256": "14ef1c8b0213613b2ef85cc4fe30a51b45dc3320717040853e471a5b5db4357b"
+    },
+    {
+      "name": "shared_ledger-1.0.0.tar.gz",
+      "bytes": 925660,
+      "sha256": "3447f362db95dc86dba2e62fd7ca582c806fa80dbed704db9985099f0875b95e"
+    }
+  ],
+  "package_files_match_source": true,
+  "sdist_includes_tests_tools_and_architecture": true,
+  "wheel_installed_outside_source": {
+    "resources": {
+      "/": 509,
+      "/app.js": 38880,
+      "/style.css": 9782,
+      "/health": 36
+    },
+    "demo_book_count": 1,
+    "integrity": "ok"
+  },
+  "zipapp_run_outside_source": {
+    "resources": {
+      "/": 509,
+      "/app.js": 38880,
+      "/style.css": 9782,
+      "/health": 36
+    },
+    "demo_book_count": 1,
+    "integrity": "ok"
+  }
+}

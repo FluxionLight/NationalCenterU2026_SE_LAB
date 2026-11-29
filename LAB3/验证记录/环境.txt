@@ -1,3 +1,0 @@
-3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
-Windows-10-10.0.19045-SP0
-SQLite 3.50.4

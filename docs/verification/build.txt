@@ -1,0 +1,240 @@
+running egg_info
+creating shared_ledger.egg-info
+writing shared_ledger.egg-info\PKG-INFO
+writing dependency_links to shared_ledger.egg-info\dependency_links.txt
+writing entry points to shared_ledger.egg-info\entry_points.txt
+writing top-level names to shared_ledger.egg-info\top_level.txt
+writing manifest file 'shared_ledger.egg-info\SOURCES.txt'
+reading manifest file 'shared_ledger.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger.egg-info\SOURCES.txt'
+running sdist
+running egg_info
+writing shared_ledger.egg-info\PKG-INFO
+writing dependency_links to shared_ledger.egg-info\dependency_links.txt
+writing entry points to shared_ledger.egg-info\entry_points.txt
+writing top-level names to shared_ledger.egg-info\top_level.txt
+reading manifest file 'shared_ledger.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger.egg-info\SOURCES.txt'
+running check
+creating shared_ledger-1.0.0
+creating shared_ledger-1.0.0\docs
+creating shared_ledger-1.0.0\docs\evidence
+creating shared_ledger-1.0.0\docs\screenshots
+creating shared_ledger-1.0.0\docs\uml
+creating shared_ledger-1.0.0\docs\verification
+creating shared_ledger-1.0.0\shared_ledger
+creating shared_ledger-1.0.0\shared_ledger.egg-info
+creating shared_ledger-1.0.0\shared_ledger\static
+creating shared_ledger-1.0.0\tests
+creating shared_ledger-1.0.0\tools
+copying files to shared_ledger-1.0.0...
+copying MANIFEST.in -> shared_ledger-1.0.0
+copying README.md -> shared_ledger-1.0.0
+copying benchmark.py -> shared_ledger-1.0.0
+copying pyproject.toml -> shared_ledger-1.0.0
+copying requirements-dev.txt -> shared_ledger-1.0.0
+copying tasks.py -> shared_ledger-1.0.0
+copying 启动.cmd -> shared_ledger-1.0.0
+copying docs\alipay-integration.md -> shared_ledger-1.0.0\docs
+copying docs\api.md -> shared_ledger-1.0.0\docs
+copying docs\architecture.md -> shared_ledger-1.0.0\docs
+copying docs\decisions.md -> shared_ledger-1.0.0\docs
+copying docs\development.md -> shared_ledger-1.0.0\docs
+copying docs\history.md -> shared_ledger-1.0.0\docs
+copying docs\requirements.md -> shared_ledger-1.0.0\docs
+copying docs\evidence\official-java-jointaccount.json -> shared_ledger-1.0.0\docs\evidence
+copying docs\evidence\official-sdk-index.json -> shared_ledger-1.0.0\docs\evidence
+copying docs\screenshots\amount-keypad.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\screenshots\audit-log.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\screenshots\correction-result.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\screenshots\csv-import.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\screenshots\member-history.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\screenshots\one-time-invitation.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\screenshots\settlement-history.jpg -> shared_ledger-1.0.0\docs\screenshots
+copying docs\uml\README.md -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\class-diagram.png -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\class-diagram.puml -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\component-diagram.png -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\component-diagram.puml -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\correction-sequence.png -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\correction-sequence.puml -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\entry-state.png -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\entry-state.puml -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\invitation-sequence.png -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\invitation-sequence.puml -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\member-exit-sequence.png -> shared_ledger-1.0.0\docs\uml
+copying docs\uml\member-exit-sequence.puml -> shared_ledger-1.0.0\docs\uml
+copying docs\verification\README.md -> shared_ledger-1.0.0\docs\verification
+copying docs\verification\performance-baseline.json -> shared_ledger-1.0.0\docs\verification
+copying docs\verification\source-count.json -> shared_ledger-1.0.0\docs\verification
+copying docs\verification\style.txt -> shared_ledger-1.0.0\docs\verification
+copying docs\verification\tests.txt -> shared_ledger-1.0.0\docs\verification
+copying shared_ledger\__init__.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\__main__.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\application.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\auth.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\cli.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\demo.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\domain.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\entries.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\extras.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\members.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\reporting.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\schema.sql -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\server.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger\storage.py -> shared_ledger-1.0.0\shared_ledger
+copying shared_ledger.egg-info\PKG-INFO -> shared_ledger-1.0.0\shared_ledger.egg-info
+copying shared_ledger.egg-info\SOURCES.txt -> shared_ledger-1.0.0\shared_ledger.egg-info
+copying shared_ledger.egg-info\dependency_links.txt -> shared_ledger-1.0.0\shared_ledger.egg-info
+copying shared_ledger.egg-info\entry_points.txt -> shared_ledger-1.0.0\shared_ledger.egg-info
+copying shared_ledger.egg-info\top_level.txt -> shared_ledger-1.0.0\shared_ledger.egg-info
+copying shared_ledger\static\app.js -> shared_ledger-1.0.0\shared_ledger\static
+copying shared_ledger\static\index.html -> shared_ledger-1.0.0\shared_ledger\static
+copying shared_ledger\static\style.css -> shared_ledger-1.0.0\shared_ledger\static
+copying tests\test_http.py -> shared_ledger-1.0.0\tests
+copying tests\test_workflows.py -> shared_ledger-1.0.0\tests
+copying tools\render_uml.py -> shared_ledger-1.0.0\tools
+Writing shared_ledger-1.0.0\setup.cfg
+Creating tar archive
+removing 'shared_ledger-1.0.0' (and everything under it)
+running egg_info
+writing shared_ledger.egg-info\PKG-INFO
+writing dependency_links to shared_ledger.egg-info\dependency_links.txt
+writing entry points to shared_ledger.egg-info\entry_points.txt
+writing top-level names to shared_ledger.egg-info\top_level.txt
+reading manifest file 'shared_ledger.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\shared_ledger
+copying shared_ledger\application.py -> build\lib\shared_ledger
+copying shared_ledger\auth.py -> build\lib\shared_ledger
+copying shared_ledger\cli.py -> build\lib\shared_ledger
+copying shared_ledger\demo.py -> build\lib\shared_ledger
+copying shared_ledger\domain.py -> build\lib\shared_ledger
+copying shared_ledger\entries.py -> build\lib\shared_ledger
+copying shared_ledger\extras.py -> build\lib\shared_ledger
+copying shared_ledger\members.py -> build\lib\shared_ledger
+copying shared_ledger\reporting.py -> build\lib\shared_ledger
+copying shared_ledger\server.py -> build\lib\shared_ledger
+copying shared_ledger\storage.py -> build\lib\shared_ledger
+copying shared_ledger\__init__.py -> build\lib\shared_ledger
+copying shared_ledger\__main__.py -> build\lib\shared_ledger
+running egg_info
+writing shared_ledger.egg-info\PKG-INFO
+writing dependency_links to shared_ledger.egg-info\dependency_links.txt
+writing entry points to shared_ledger.egg-info\entry_points.txt
+writing top-level names to shared_ledger.egg-info\top_level.txt
+reading manifest file 'shared_ledger.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'shared_ledger.egg-info\SOURCES.txt'
+copying shared_ledger\schema.sql -> build\lib\shared_ledger
+creating build\lib\shared_ledger\static
+copying shared_ledger\static\app.js -> build\lib\shared_ledger\static
+copying shared_ledger\static\index.html -> build\lib\shared_ledger\static
+copying shared_ledger\static\style.css -> build\lib\shared_ledger\static
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\shared_ledger
+copying build\lib\shared_ledger\application.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\auth.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\cli.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\demo.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\domain.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\entries.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\extras.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\members.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\reporting.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\schema.sql -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\server.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+creating build\bdist.win-amd64\wheel\shared_ledger\static
+copying build\lib\shared_ledger\static\app.js -> build\bdist.win-amd64\wheel\.\shared_ledger\static
+copying build\lib\shared_ledger\static\index.html -> build\bdist.win-amd64\wheel\.\shared_ledger\static
+copying build\lib\shared_ledger\static\style.css -> build\bdist.win-amd64\wheel\.\shared_ledger\static
+copying build\lib\shared_ledger\storage.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\__init__.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+copying build\lib\shared_ledger\__main__.py -> build\bdist.win-amd64\wheel\.\shared_ledger
+running install_egg_info
+Copying shared_ledger.egg-info to build\bdist.win-amd64\wheel\.\shared_ledger-1.0.0-py3.14.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\shared_ledger-1.0.0.dist-info\WHEEL
+creating 'F:\\CLASSES\\SE\\dist\\.tmp-o1d7rzvr\\shared_ledger-1.0.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'shared_ledger/__init__.py'
+adding 'shared_ledger/__main__.py'
+adding 'shared_ledger/application.py'
+adding 'shared_ledger/auth.py'
+adding 'shared_ledger/cli.py'
+adding 'shared_ledger/demo.py'
+adding 'shared_ledger/domain.py'
+adding 'shared_ledger/entries.py'
+adding 'shared_ledger/extras.py'
+adding 'shared_ledger/members.py'
+adding 'shared_ledger/reporting.py'
+adding 'shared_ledger/schema.sql'
+adding 'shared_ledger/server.py'
+adding 'shared_ledger/storage.py'
+adding 'shared_ledger/static/app.js'
+adding 'shared_ledger/static/index.html'
+adding 'shared_ledger/static/style.css'
+adding 'shared_ledger-1.0.0.dist-info/METADATA'
+adding 'shared_ledger-1.0.0.dist-info/WHEEL'
+adding 'shared_ledger-1.0.0.dist-info/entry_points.txt'
+adding 'shared_ledger-1.0.0.dist-info/top_level.txt'
+adding 'shared_ledger-1.0.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built shared_ledger-1.0.0.tar.gz and shared_ledger-1.0.0-py3-none-any.whl
+* Getting build dependencies for sdist...
+* Building sdist...
+* Building wheel from sdist
+* Getting build dependencies for wheel...
+* Building wheel...
+
+F:\CLASSES\SE\dist\shared-ledger.pyz
+
+Actual environment location may have moved due to redirects, links or junctions.
+  Requested location: "C:\Users\ADMINI~1\AppData\Local\Temp\shared-ledger-release-90kfau2a\venv\Scripts\python.exe"
+  Actual location:    "C:\Users\Administrator\AppData\Local\Temp\shared-ledger-release-90kfau2a\venv\Scripts\python.exe"
+
+Processing f:\classes\se\dist\shared_ledger-1.0.0-py3-none-any.whl
+Installing collected packages: shared-ledger
+Successfully installed shared-ledger-1.0.0
+
+{
+  "book_id": "46779d3bb917b053f23b5613",
+  "income_id": "0de2f2c4e07a63464ba9b6fd",
+  "grant_id": "32ad4c719a5850fb7f497d76",
+  "settlement_id": "e266f0be5b8db4d480e1b184",
+  "accounts": [
+    "zhou",
+    "lin",
+    "xuyan"
+  ],
+  "password": "Travel2026!",
+  "balance_cents": 15000,
+  "seed_id": "fa8f3b1f"
+}
+
+{"integrity": "ok", "foreign_key_errors": 0}
+
+{
+  "book_id": "d672d51254f438bbb3907902",
+  "income_id": "9c7b093eed6ee9994cf00e63",
+  "grant_id": "a9a0fd61629b4011a6afedd7",
+  "settlement_id": "2f2581567eb36ce0443dc8ce",
+  "accounts": [
+    "zhou",
+    "lin",
+    "xuyan"
+  ],
+  "password": "Travel2026!",
+  "balance_cents": 15000,
+  "seed_id": "6514c204"
+}
+
+{"integrity": "ok", "foreign_key_errors": 0}
