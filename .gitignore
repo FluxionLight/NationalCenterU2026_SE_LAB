@@ -3,6 +3,10 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv-fuzz/
+.hypothesis/
+.pytest_cache/
+test/results/htmlcov/
 .ruff_cache/
 .pytest_cache/
 .pylint.d/

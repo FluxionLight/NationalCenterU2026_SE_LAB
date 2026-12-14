@@ -1,0 +1,154 @@
+diff --git a/backend/shared_ledger/application.py b/backend/shared_ledger/application.py
+index 5657fbc..9d1f851 100644
+--- a/backend/shared_ledger/application.py
++++ b/backend/shared_ledger/application.py
+@@ -5,7 +5,7 @@ import re
+ import sqlite3
+ 
+ from shared_ledger.auth import AuthService
+-from shared_ledger.domain import BusinessError, digest, encode, now, require
++from shared_ledger.domain import BusinessError, digest, encode, now, require, utf8
+ from shared_ledger.entries import EntryService
+ from shared_ledger.extras import ExtraService
+ from shared_ledger.members import MemberService
+@@ -45,10 +45,7 @@ class Application:
+     def command(self, token: str, action: str, payload: dict, request_id: str) -> dict:
+         """Replay a committed result only for the same actor and identical input."""
+         require(isinstance(action, str) and action in COMMANDS, "未知业务操作", "not_found", 404)
+-        require(isinstance(payload, dict), "请求数据必须是对象")
+-        for key, value in payload.items():
+-            if key.endswith("_id") and value is not None:
+-                require(isinstance(value, str), "对象标识必须是文本")
++        payload = self._payload(payload, "请求数据")
+         require(
+             isinstance(request_id, str) and bool(re.fullmatch(r"[A-Za-z0-9_-]{8,128}", request_id)),
+             "请求需要 8 至 128 位唯一操作标识",
+@@ -113,6 +110,19 @@ class Application:
+                 {"request_id": request_id, "error": str(error), "code": error.code},
+             )
+ 
++    @staticmethod
++    def _payload(value, label):
++        """Validate shared scalar fields before dispatch and database binding."""
++        require(isinstance(value, dict), f"{label}必须是对象")
++        for key, item in value.items():
++            require(isinstance(key, str), "字段名称必须是文本")
++            utf8(key, "字段名称")
++            if key.endswith("_id") or key in {"kind", "state", "action", "outcome"}:
++                require(item is None or isinstance(item, str), f"{key} 必须是文本")
++            if isinstance(item, str):
++                utf8(item, key)
++        return value
++
+     @staticmethod
+     def _redact(value):
+         """Avoid putting bearer secrets or an entire imported file in the audit trail."""
+@@ -128,8 +138,7 @@ class Application:
+ 
+     def query(self, token: str, name: str, payload: dict | None = None):  # pylint: disable=too-many-return-statements
+         """Return a coherent read without allowing arbitrary method dispatch."""
+-        data = payload or {}
+-        require(isinstance(data, dict), "查询数据必须是对象")
++        data = self._payload({} if payload is None else payload, "查询数据")
+         require(isinstance(name, str), "查询名称必须是文本")
+         with self.database.snapshot() as connection:
+             user_id = self.auth.user(connection, token)
+diff --git a/backend/shared_ledger/auth.py b/backend/shared_ledger/auth.py
+index ec773c9..6ded692 100644
+--- a/backend/shared_ledger/auth.py
++++ b/backend/shared_ledger/auth.py
+@@ -6,7 +6,7 @@ import re
+ import secrets
+ from datetime import UTC, datetime, timedelta
+ 
+-from shared_ledger.domain import digest, identifier, now, require, text
++from shared_ledger.domain import digest, identifier, now, require, text, utf8
+ 
+ ITERATIONS = 310_000
+ 
+@@ -14,7 +14,7 @@ ITERATIONS = 310_000
+ def password_hash(password: str, salt: str) -> str:
+     """Use a unique salt and a deliberately expensive standard password KDF."""
+     return hashlib.pbkdf2_hmac(
+-        "sha256", password.encode("utf-8"), bytes.fromhex(salt), ITERATIONS
++        "sha256", utf8(password, "密码"), bytes.fromhex(salt), ITERATIONS
+     ).hex()
+ 
+ 
+diff --git a/backend/shared_ledger/domain.py b/backend/shared_ledger/domain.py
+index 75d9fba..bd9e3ca 100644
+--- a/backend/shared_ledger/domain.py
++++ b/backend/shared_ledger/domain.py
+@@ -61,7 +61,16 @@ def identifier() -> str:
+ 
+ def digest(value: str) -> str:
+     """Hash session and invitation bearer secrets before lookup."""
+-    return hashlib.sha256(value.encode("utf-8")).hexdigest()
++    return hashlib.sha256(utf8(value, "令牌或请求内容")).hexdigest()
++
++
++def utf8(value: Any, label: str) -> bytes:
++    """Reject unpaired surrogates before hashing or sending text to SQLite."""
++    require(isinstance(value, str), f"{label}必须是文本")
++    try:
++        return value.encode("utf-8")
++    except UnicodeEncodeError as error:
++        raise BusinessError(f"{label}包含无效 Unicode 字符") from error
+ 
+ 
+ def encode(value: Any) -> str:
+@@ -72,6 +81,7 @@ def encode(value: Any) -> str:
+ def text(value: Any, label: str, maximum: int = 200, *, optional: bool = False) -> str:
+     """Validate text length and reject control characters."""
+     require(isinstance(value, str), f"{label}必须是文本")
++    utf8(value, label)
+     result = value.strip()
+     require(optional or bool(result), f"请填写{label}")
+     require(len(result) <= maximum, f"{label}不能超过 {maximum} 个字符")
+diff --git a/backend/shared_ledger/entries.py b/backend/shared_ledger/entries.py
+index 538ec55..bbd6ab4 100644
+--- a/backend/shared_ledger/entries.py
++++ b/backend/shared_ledger/entries.py
+@@ -21,8 +21,9 @@ from shared_ledger.reporting import calculation, refresh_settlements
+ 
+ def revision_input(context, book_id: str, data: dict, *, complete=False, historical=False) -> dict:
+     """Validate all ingestion paths against the same monetary and ledger rules."""
++    require(isinstance(data, dict), "记录内容必须是对象")
+     kind = data.get("kind")
+-    require(kind in KINDS, "请选择收入或支出")
++    require(isinstance(kind, str) and kind in KINDS, "请选择收入或支出")
+     raw_money = data.get("amount")
+     cents = money(raw_money) if raw_money not in (None, "") else None
+     category_id = data.get("category_id") or None
+diff --git a/backend/shared_ledger/extras.py b/backend/shared_ledger/extras.py
+index 4637fc9..1a4f841 100644
+--- a/backend/shared_ledger/extras.py
++++ b/backend/shared_ledger/extras.py
+@@ -105,12 +105,17 @@ class ExtraService:
+         member = self.ctx.member(book_id)
+         source = text(data.get("source"), "数据来源", 80)
+         content = text(data.get("csv"), "CSV 内容", 500_000)
+-        reader = csv.DictReader(StringIO(content.lstrip("\ufeff")))
++        reader = csv.DictReader(StringIO(content.lstrip("\ufeff")), strict=True)
+         required = {"source_id", "kind", "amount", "category", "date", "note"}
++        try:
++            fields = reader.fieldnames
++        except csv.Error as error:
++            raise BusinessError("CSV 表头格式无法识别或字段过长") from error
+         require(
+-            reader.fieldnames is not None and required <= set(reader.fieldnames),
++            fields is not None and required <= set(fields),
+             "CSV 表头需要 source_id,kind,amount,category,date,note",
+         )
++        require(len(fields) == len(set(fields)), "CSV 表头不能重复")
+         members = [
+             row[0]
+             for row in self.ctx.db.execute(
+@@ -131,6 +136,7 @@ class ExtraService:
+                 require(number <= 501, "每次最多导入 500 条记录")
+                 item = {"line": number, "source_id": record.get("source_id"), "status": "valid"}
+                 try:
++                    require(None not in record, "CSV 数据列数超过表头")
+                     source_id = text(record.get("source_id"), "来源记录编号", 100)
+                     require(source_id not in seen, "文件内来源编号重复")
+                     seen.add(source_id)

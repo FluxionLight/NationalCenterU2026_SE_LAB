@@ -5,7 +5,7 @@ import re
 import sqlite3
 
 from shared_ledger.auth import AuthService
-from shared_ledger.domain import BusinessError, digest, encode, now, require
+from shared_ledger.domain import BusinessError, digest, encode, now, require, utf8
 from shared_ledger.entries import EntryService
 from shared_ledger.extras import ExtraService
 from shared_ledger.members import MemberService
@@ -45,10 +45,7 @@ class Application:
     def command(self, token: str, action: str, payload: dict, request_id: str) -> dict:
         """Replay a committed result only for the same actor and identical input."""
         require(isinstance(action, str) and action in COMMANDS, "未知业务操作", "not_found", 404)
-        require(isinstance(payload, dict), "请求数据必须是对象")
-        for key, value in payload.items():
-            if key.endswith("_id") and value is not None:
-                require(isinstance(value, str), "对象标识必须是文本")
+        payload = self._payload(payload, "请求数据")
         require(
             isinstance(request_id, str) and bool(re.fullmatch(r"[A-Za-z0-9_-]{8,128}", request_id)),
             "请求需要 8 至 128 位唯一操作标识",
@@ -114,6 +111,19 @@ class Application:
             )
 
     @staticmethod
+    def _payload(value, label):
+        """Validate shared scalar fields before dispatch and database binding."""
+        require(isinstance(value, dict), f"{label}必须是对象")
+        for key, item in value.items():
+            require(isinstance(key, str), "字段名称必须是文本")
+            utf8(key, "字段名称")
+            if key.endswith("_id") or key in {"kind", "state", "action", "outcome"}:
+                require(item is None or isinstance(item, str), f"{key} 必须是文本")
+            if isinstance(item, str):
+                utf8(item, key)
+        return value
+
+    @staticmethod
     def _redact(value):
         """Avoid putting bearer secrets or an entire imported file in the audit trail."""
         if isinstance(value, dict):
@@ -128,8 +138,7 @@ class Application:
 
     def query(self, token: str, name: str, payload: dict | None = None):  # pylint: disable=too-many-return-statements
         """Return a coherent read without allowing arbitrary method dispatch."""
-        data = payload or {}
-        require(isinstance(data, dict), "查询数据必须是对象")
+        data = self._payload({} if payload is None else payload, "查询数据")
         require(isinstance(name, str), "查询名称必须是文本")
         with self.database.snapshot() as connection:
             user_id = self.auth.user(connection, token)

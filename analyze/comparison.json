@@ -1,0 +1,43 @@
+{
+  "metric": "FP / (TP + FP), among selected reviewed alerts",
+  "tools": [
+    {
+      "tool": "Pylint",
+      "reviewed_reports": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_report_fraction": 0.0
+    },
+    {
+      "tool": "Bandit",
+      "reviewed_reports": 5,
+      "true_positive": 2,
+      "false_positive": 3,
+      "false_report_fraction": 0.6
+    },
+    {
+      "tool": "Codex",
+      "reviewed_reports": 5,
+      "true_positive": 4,
+      "false_positive": 1,
+      "false_report_fraction": 0.2
+    }
+  ],
+  "injected_matrix": {
+    "weak_md5": {
+      "Pylint": false,
+      "Bandit": true,
+      "Codex": true
+    },
+    "none_subscript": {
+      "Pylint": true,
+      "Bandit": false,
+      "Codex": true
+    },
+    "shell_injection": {
+      "Pylint": false,
+      "Bandit": true,
+      "Codex": true
+    }
+  }
+}

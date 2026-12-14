@@ -1,0 +1,58 @@
+
+ === Uncaught Python exception: ===
+TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+Traceback (most recent call last):
+  File "/mnt/f/CLASSES/SE/test/fuzz/fuzz_target.py", line 36, in test_one_input
+    APP.query(TOKEN, "entries", {**value, "book_id": INFO["book_id"]})
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/f/CLASSES/SE/backend/shared_ledger/application.py", line 165, in query
+    return filtered[name](book_id, data)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/mnt/f/CLASSES/SE/backend/shared_ledger/reporting.py", line 164, in entries
+    require(filters[key] in {item.value for item in EntryState}, "审核状态无效")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+
+wsl: Duplicated config key 'boot.systemd' in /etc/wsl.conf:6 (Conflicting key: 'boot.systemd' in /etc/wsl.conf:4)
+wsl: Duplicated config key 'boot.systemd' in /etc/wsl.conf:8 (Conflicting key: 'boot.systemd' in /etc/wsl.conf:4)
+INFO: Instrumenting shared_ledger
+INFO: Instrumenting shared_ledger.application
+INFO: Instrumenting sqlite3
+INFO: Instrumenting sqlite3.dbapi2
+INFO: Instrumenting datetime
+INFO: Instrumenting shared_ledger.auth
+INFO: Instrumenting hashlib
+INFO: Instrumenting hmac
+INFO: Instrumenting secrets
+INFO: Instrumenting base64
+INFO: Instrumenting struct
+INFO: Instrumenting shared_ledger.domain
+INFO: Instrumenting shared_ledger.entries
+INFO: Instrumenting shared_ledger.reporting
+INFO: Instrumenting shared_ledger.storage
+INFO: Instrumenting importlib.resources
+INFO: Instrumenting importlib.resources._common
+INFO: Instrumenting importlib.resources.abc
+INFO: Instrumenting importlib.resources._functional
+INFO: Instrumenting shared_ledger.extras
+INFO: Instrumenting csv
+INFO: Instrumenting shared_ledger.members
+INFO: Instrumenting urllib
+INFO: Instrumenting urllib.parse
+INFO: Instrumenting ipaddress
+INFO: Instrumenting shared_ledger.demo
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 241220151
+INFO:        2 files found in /mnt/f/CLASSES/SE/tmp/fuzz/before/query
+INFO: seed corpus: files: 2 min: 19b max: 21b total: 40b rss: 56Mb
+==587== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x7b,0x22,0x73,0x74,0x61,0x74,0x65,0x22,0x3a,0x20,0x7b,0x22,0x78,0x22,0x3a,0x20,0x31,0x7d,0x7d,
+{\"state\": {\"x\": 1}}
+artifact_prefix='/mnt/f/CLASSES/SE/test/fuzz/crashes/query/'; Test unit written to /mnt/f/CLASSES/SE/test/fuzz/crashes/query/crash-4e21b477e88e76105052708d72ee8af0bdaaed9f
+Base64: eyJzdGF0ZSI6IHsieCI6IDF9fQ==

@@ -21,8 +21,9 @@ from shared_ledger.reporting import calculation, refresh_settlements
 
 def revision_input(context, book_id: str, data: dict, *, complete=False, historical=False) -> dict:
     """Validate all ingestion paths against the same monetary and ledger rules."""
+    require(isinstance(data, dict), "记录内容必须是对象")
     kind = data.get("kind")
-    require(kind in KINDS, "请选择收入或支出")
+    require(isinstance(kind, str) and kind in KINDS, "请选择收入或支出")
     raw_money = data.get("amount")
     cents = money(raw_money) if raw_money not in (None, "") else None
     category_id = data.get("category_id") or None

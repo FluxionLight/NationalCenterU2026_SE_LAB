@@ -1,0 +1,53 @@
+{
+  "tool": "Codex",
+  "classification": "true_positive",
+  "reports": [
+    {
+      "id": "D01",
+      "CWE": "CWE-20",
+      "name": "查询载荷的空列表、布尔值被当作默认对象，非标量筛选值和记账方向可触发 TypeError。",
+      "File": "backend/shared_ledger/application.py",
+      "Line": 131,
+      "At": "data = payload or {}",
+      "scope": "original",
+      "evidence": "test/results/before_reproductions.json",
+      "repair": "统一校验对象及标量字段，保留省略载荷的正常行为。",
+      "baseline_commit": "1f187e54ed3e6b52b7b7c2a1d9494d3433ff9304"
+    },
+    {
+      "id": "D02",
+      "CWE": "CWE-176",
+      "name": "未配对代理码位通过文本接收后，在摘要或密码编码阶段产生 UnicodeEncodeError。",
+      "File": "backend/shared_ledger/domain.py",
+      "Line": 64,
+      "At": "return hashlib.sha256(value.encode(\"utf-8\")).hexdigest()",
+      "scope": "original",
+      "evidence": "test/fuzz/crashes/unicode",
+      "repair": "使用统一 UTF-8 校验，将无效文本转换为业务输入错误。",
+      "baseline_commit": "1f187e54ed3e6b52b7b7c2a1d9494d3433ff9304"
+    },
+    {
+      "id": "D03",
+      "CWE": "CWE-248",
+      "name": "CSV 表头读取发生在 csv.Error 处理范围之外，超长字段导致未分类异常，HTTP 返回 500。",
+      "File": "backend/shared_ledger/extras.py",
+      "Line": 111,
+      "At": "reader.fieldnames is not None and required <= set(reader.fieldnames),",
+      "scope": "original",
+      "evidence": "test/fuzz/crashes/csv",
+      "repair": "保护表头读取并检查重复表头，启用严格解析。",
+      "baseline_commit": "1f187e54ed3e6b52b7b7c2a1d9494d3433ff9304"
+    },
+    {
+      "id": "INJ-01",
+      "CWE": "CWE-327",
+      "name": "密码使用无盐 MD5",
+      "File": "test/injected/before.py",
+      "Line": 9,
+      "At": "return hashlib.md5(password.encode(\"utf-8\")).hexdigest()",
+      "scope": "injected",
+      "evidence": "test/unit/test_injected_repairs.py"
+    }
+  ],
+  "count": 4
+}

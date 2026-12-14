@@ -1,0 +1,31 @@
+{
+  "tool": "Bandit",
+  "classification": "true_positive",
+  "reports": [
+    {
+      "id": "INJ-01",
+      "CWE": "CWE-327",
+      "name": "hashlib",
+      "File": "test/injected/before.py",
+      "Line": 9,
+      "At": "8     \"\"\"INJ-01: use a fast weak hash for a password.\"\"\"\n9     return hashlib.md5(password.encode(\"utf-8\")).hexdigest()\n10 \n",
+      "rule": "B324",
+      "message": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "scope": "injected",
+      "evidence": "test/unit/test_injected_repairs.py"
+    },
+    {
+      "id": "INJ-03",
+      "CWE": "CWE-78",
+      "name": "subprocess_popen_with_shell_equals_true",
+      "File": "test/injected/before.py",
+      "Line": 20,
+      "At": "19     \"\"\"INJ-03: concatenate input into a shell command.\"\"\"\n20     return subprocess.run(\"echo \" + value, shell=True, capture_output=True, check=False)\n",
+      "rule": "B602",
+      "message": "subprocess call with shell=True identified, security issue.",
+      "scope": "injected",
+      "evidence": "test/unit/test_injected_repairs.py"
+    }
+  ],
+  "count": 2
+}

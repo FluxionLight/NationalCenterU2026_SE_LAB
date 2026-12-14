@@ -1,0 +1,48 @@
+[
+  {
+    "id": "D01_QUERY_ID_TYPE",
+    "exception": "BusinessError",
+    "message": "\u8bf7\u6307\u5b9a\u6709\u6548\u8d26\u672c",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 11, in <lambda>\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\application.py\", line 148, in query\n    context.member(book_id)\n    ~~~~~~~~~~~~~~^^^^^^^^^\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\storage.py\", line 77, in member\n    require(isinstance(book_id, str), \"\u8bf7\u6307\u5b9a\u6709\u6548\u8d26\u672c\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\domain.py\", line 49, in require\n    raise BusinessError(message, code, status)\nshared_ledger.domain.BusinessError: \u8bf7\u6307\u5b9a\u6709\u6548\u8d26\u672c\n"
+  },
+  {
+    "id": "D01_FALSE_QUERY_PAYLOAD",
+    "exception": null,
+    "returned_type": "list"
+  },
+  {
+    "id": "D02_UNICODE_PASSWORD",
+    "exception": "UnicodeEncodeError",
+    "message": "'utf-8' codec can't encode character '\\ud800' in position 0: surrogates not allowed",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 11, in <lambda>\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\auth.py\", line 67, in login\n    actual = password_hash(password, salt)\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\auth.py\", line 17, in password_hash\n    \"sha256\", password.encode(\"utf-8\"), bytes.fromhex(salt), ITERATIONS\n              ~~~~~~~~~~~~~~~^^^^^^^^^\nUnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 0: surrogates not allowed\n"
+  },
+  {
+    "id": "D02_UNICODE_NAME",
+    "exception": "UnicodeEncodeError",
+    "message": "'utf-8' codec can't encode character '\\ud800' in position 43: surrogates not allowed",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 11, in <lambda>\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\application.py\", line 56, in command\n    fingerprint = digest(encode({\"action\": action, \"payload\": payload}))\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\domain.py\", line 64, in digest\n    return hashlib.sha256(value.encode(\"utf-8\")).hexdigest()\n                          ~~~~~~~~~~~~^^^^^^^^^\nUnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 43: surrogates not allowed\n"
+  },
+  {
+    "id": "D03_CSV_HEADER",
+    "exception": "Error",
+    "message": "field larger than field limit (131072)",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\n  File \"<stdin>\", line 11, in <lambda>\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\application.py\", line 171, in query\n    return ExtraService(context).import_preview(data)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\extras.py\", line 111, in import_preview\n    reader.fieldnames is not None and required <= set(reader.fieldnames),\n    ^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\csv.py\", line 163, in fieldnames\n    self._fieldnames = next(self.reader)\n                       ~~~~^^^^^^^^^^^^^\n_csv.Error: field larger than field limit (131072)\n"
+  },
+  {
+    "id": "D01_QUERY_STATE_LIST",
+    "exception": null,
+    "returned_type": "dict"
+  },
+  {
+    "id": "D01_QUERY_STATE_DICT",
+    "exception": "TypeError",
+    "message": "cannot use 'dict' as a set element (unhashable type: 'dict')",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 10, in <lambda>\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\application.py\", line 165, in query\n    return filtered[name](book_id, data)\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\reporting.py\", line 164, in entries\n    require(filters[key] in {item.value for item in EntryState}, \"\u5ba1\u6838\u72b6\u6001\u65e0\u6548\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: cannot use 'dict' as a set element (unhashable type: 'dict')\n"
+  },
+  {
+    "id": "D01_COMMAND_KIND_LIST",
+    "exception": "TypeError",
+    "message": "cannot use 'list' as a set element (unhashable type: 'list')",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 10, in <lambda>\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\application.py\", line 81, in command\n    result = getattr(service(context), method)(payload)\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\entries.py\", line 80, in create\n    revision = revision_input(self.ctx, book_id, data)\n  File \"F:\\CLASSES\\SE\\backend\\shared_ledger\\entries.py\", line 25, in revision_input\n    require(kind in KINDS, \"\u8bf7\u9009\u62e9\u6536\u5165\u6216\u652f\u51fa\")\n            ^^^^^^^^^^^^^\nTypeError: cannot use 'list' as a set element (unhashable type: 'list')\n"
+  }
+]

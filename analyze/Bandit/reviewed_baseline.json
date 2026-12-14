@@ -1,0 +1,23 @@
+[
+  {
+    "test_id": "B105",
+    "filename": "backend/shared_ledger/demo.py",
+    "line": 8,
+    "fingerprint": "a71698caaa59fcdef6d7e5838180671ec0c8269962e5e9b46641c7da19832cba",
+    "reason": "公开演示账号，仅在用户主动初始化空演示数据库时创建。"
+  },
+  {
+    "test_id": "B608",
+    "filename": "backend/shared_ledger/reporting.py",
+    "line": 194,
+    "fingerprint": "5fc79ba7a8b40755f579096d1d3925d6535112236ce6f33c1c6cf1fa2f0e5706",
+    "reason": "列名和运算符由代码内常量选择，用户值通过 SQLite 占位符绑定。"
+  },
+  {
+    "test_id": "B608",
+    "filename": "backend/shared_ledger/reporting.py",
+    "line": 285,
+    "fingerprint": "8425bc23f2e337f7a3b277e155f4ddc632cee12b5b450cc297f3ae3baa7ded3d",
+    "reason": "列名和运算符由代码内常量选择，用户值通过 SQLite 占位符绑定。"
+  }
+]

@@ -1,0 +1,15 @@
+[
+    {
+        "type": "error",
+        "module": "before",
+        "obj": "nullable_amount",
+        "line": 15,
+        "column": 11,
+        "endLine": 15,
+        "endColumn": 17,
+        "path": "test\\injected\\before.py",
+        "symbol": "unsubscriptable-object",
+        "message": "Value 'record' is unsubscriptable",
+        "message-id": "E1136"
+    }
+]

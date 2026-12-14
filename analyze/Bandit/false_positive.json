@@ -1,0 +1,40 @@
+{
+  "tool": "Bandit",
+  "classification": "false_positive",
+  "reports": [
+    {
+      "id": "BANDIT-FP-01",
+      "CWE": "CWE-259",
+      "name": "hardcoded_password_string",
+      "File": "backend/shared_ledger/demo.py",
+      "Line": 8,
+      "At": "7 \n8 DEMO_PASSWORD = \"Travel2026!\"\n9 \n",
+      "rule": "B105",
+      "scope": "original",
+      "reason": "公开演示账号由显式 demo 命令在空数据库创建，当前服务限于本机。"
+    },
+    {
+      "id": "BANDIT-FP-02",
+      "CWE": "CWE-89",
+      "name": "hardcoded_sql_expressions",
+      "File": "backend/shared_ledger/reporting.py",
+      "Line": 194,
+      "At": "193             self.ctx.db,\n194             \"\"\"\n195             SELECT e.*,r.cents,r.category_id,r.owner_id,r.occurred_on,r.note,r.participants,\n196                    c.name AS category_name,u.display_name AS owner_name,\n197                    EXISTS(SELECT 1 FROM settlement_entries se WHERE se.entry_id=e.id) AS settled\n198             \"\"\"\n199             + base\n200             + \" ORDER BY e.created_at DESC,e.id LIMIT ? OFFSET ?\",\n",
+      "rule": "B608",
+      "scope": "original",
+      "reason": "SQL 结构来自固定列名和运算符，用户值通过占位符绑定；集成测试覆盖查询与日志。"
+    },
+    {
+      "id": "BANDIT-FP-03",
+      "CWE": "CWE-89",
+      "name": "hardcoded_sql_expressions",
+      "File": "backend/shared_ledger/reporting.py",
+      "Line": 285,
+      "At": "284             self.ctx.db,\n285             \"\"\"\n286             SELECT l.*,u.display_name FROM logs l JOIN users u ON u.id=l.user_id WHERE\n287             \"\"\"\n288             + \" AND \".join(clauses)\n289             + \" ORDER BY l.id DESC LIMIT ?\",\n",
+      "rule": "B608",
+      "scope": "original",
+      "reason": "SQL 结构来自固定列名和运算符，用户值通过占位符绑定；集成测试覆盖查询与日志。"
+    }
+  ],
+  "count": 3
+}

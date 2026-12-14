@@ -105,12 +105,17 @@ class ExtraService:
         member = self.ctx.member(book_id)
         source = text(data.get("source"), "数据来源", 80)
         content = text(data.get("csv"), "CSV 内容", 500_000)
-        reader = csv.DictReader(StringIO(content.lstrip("\ufeff")))
+        reader = csv.DictReader(StringIO(content.lstrip("\ufeff")), strict=True)
         required = {"source_id", "kind", "amount", "category", "date", "note"}
+        try:
+            fields = reader.fieldnames
+        except csv.Error as error:
+            raise BusinessError("CSV 表头格式无法识别或字段过长") from error
         require(
-            reader.fieldnames is not None and required <= set(reader.fieldnames),
+            fields is not None and required <= set(fields),
             "CSV 表头需要 source_id,kind,amount,category,date,note",
         )
+        require(len(fields) == len(set(fields)), "CSV 表头不能重复")
         members = [
             row[0]
             for row in self.ctx.db.execute(
@@ -131,6 +136,7 @@ class ExtraService:
                 require(number <= 501, "每次最多导入 500 条记录")
                 item = {"line": number, "source_id": record.get("source_id"), "status": "valid"}
                 try:
+                    require(None not in record, "CSV 数据列数超过表头")
                     source_id = text(record.get("source_id"), "来源记录编号", 100)
                     require(source_id not in seen, "文件内来源编号重复")
                     seen.add(source_id)

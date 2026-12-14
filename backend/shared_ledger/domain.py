@@ -61,7 +61,16 @@ def identifier() -> str:
 
 def digest(value: str) -> str:
     """Hash session and invitation bearer secrets before lookup."""
-    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+    return hashlib.sha256(utf8(value, "令牌或请求内容")).hexdigest()
+
+
+def utf8(value: Any, label: str) -> bytes:
+    """Reject unpaired surrogates before hashing or sending text to SQLite."""
+    require(isinstance(value, str), f"{label}必须是文本")
+    try:
+        return value.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise BusinessError(f"{label}包含无效 Unicode 字符") from error
 
 
 def encode(value: Any) -> str:
@@ -72,6 +81,7 @@ def encode(value: Any) -> str:
 def text(value: Any, label: str, maximum: int = 200, *, optional: bool = False) -> str:
     """Validate text length and reject control characters."""
     require(isinstance(value, str), f"{label}必须是文本")
+    utf8(value, label)
     result = value.strip()
     require(optional or bool(result), f"请填写{label}")
     require(len(result) <= maximum, f"{label}不能超过 {maximum} 个字符")

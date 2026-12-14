@@ -1,0 +1,13 @@
+........................................................................ [ 98%]
+.                                                                        [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.6-final-0 _______________
+
+Name                              Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------
+backend\shared_ledger\domain.py      98      1      2      0    99%   204
+-----------------------------------------------------------------------------
+TOTAL                                98      1      2      0    99%
+Coverage HTML written to dir test/results/htmlcov
+Coverage JSON written to file test/results/unit-coverage.json
+73 passed in 1.60s

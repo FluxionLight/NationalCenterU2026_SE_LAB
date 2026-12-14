@@ -1,0 +1,17 @@
+[
+  {
+    "target": "query",
+    "crash_file": "test/fuzz/crashes/query/crash-4e21b477e88e76105052708d72ee8af0bdaaed9f",
+    "exit_code": 77
+  },
+  {
+    "target": "unicode",
+    "crash_file": "test/fuzz/crashes/unicode/crash-2f8e476b87238fe40895296312c9daef8147b58f",
+    "exit_code": 77
+  },
+  {
+    "target": "csv",
+    "crash_file": "test/fuzz/crashes/csv/crash-583a5962b1ba01e6456ee7a66f208ce1b1e09560",
+    "exit_code": 77
+  }
+]

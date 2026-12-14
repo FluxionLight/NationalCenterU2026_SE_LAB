@@ -1,0 +1,55 @@
+INFO: Instrumenting shared_ledger
+INFO: Instrumenting shared_ledger.application
+INFO: Instrumenting sqlite3
+INFO: Instrumenting sqlite3.dbapi2
+INFO: Instrumenting datetime
+INFO: Instrumenting shared_ledger.auth
+INFO: Instrumenting hashlib
+INFO: Instrumenting hmac
+INFO: Instrumenting secrets
+INFO: Instrumenting base64
+INFO: Instrumenting struct
+INFO: Instrumenting shared_ledger.domain
+INFO: Instrumenting shared_ledger.entries
+INFO: Instrumenting shared_ledger.reporting
+INFO: Instrumenting shared_ledger.storage
+INFO: Instrumenting importlib.resources
+INFO: Instrumenting importlib.resources._common
+INFO: Instrumenting importlib.resources.abc
+INFO: Instrumenting importlib.resources._functional
+INFO: Instrumenting shared_ledger.extras
+INFO: Instrumenting csv
+INFO: Instrumenting shared_ledger.members
+INFO: Instrumenting urllib
+INFO: Instrumenting urllib.parse
+INFO: Instrumenting ipaddress
+INFO: Instrumenting shared_ledger.demo
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 241220151
+INFO:        3 files found in /mnt/f/CLASSES/SE/tmp/fuzz/after/query
+INFO: seed corpus: files: 3 min: 19b max: 21b total: 59b rss: 56Mb
+#4	INITED cov: 78 ft: 86 corp: 2/40b exec/s: 0 rss: 56Mb
+#6	NEW    cov: 79 ft: 87 corp: 3/60b lim: 21 exec/s: 0 rss: 56Mb L: 20/21 MS: 2 ShuffleBytes-InsertByte-
+#13	REDUCE cov: 79 ft: 87 corp: 3/54b lim: 21 exec/s: 0 rss: 56Mb L: 14/21 MS: 2 ChangeBit-EraseBytes-
+#20	REDUCE cov: 79 ft: 87 corp: 3/49b lim: 21 exec/s: 0 rss: 56Mb L: 9/21 MS: 2 CopyPart-EraseBytes-
+#51	NEW    cov: 80 ft: 90 corp: 4/69b lim: 21 exec/s: 0 rss: 56Mb L: 20/21 MS: 1 InsertByte-
+#115	REDUCE cov: 80 ft: 90 corp: 4/68b lim: 21 exec/s: 0 rss: 56Mb L: 8/21 MS: 4 ChangeBit-InsertRepeatedBytes-EraseBytes-EraseBytes-
+#121	NEW    cov: 82 ft: 95 corp: 5/82b lim: 21 exec/s: 0 rss: 56Mb L: 14/21 MS: 1 EraseBytes-
+#268	REDUCE cov: 82 ft: 95 corp: 5/80b lim: 21 exec/s: 0 rss: 56Mb L: 6/21 MS: 2 InsertByte-CrossOver-
+#318	REDUCE cov: 82 ft: 95 corp: 5/79b lim: 21 exec/s: 0 rss: 56Mb L: 5/21 MS: 5 InsertByte-CopyPart-CopyPart-EraseBytes-EraseBytes-
+#329	REDUCE cov: 82 ft: 95 corp: 5/78b lim: 21 exec/s: 0 rss: 56Mb L: 4/21 MS: 1 EraseBytes-
+#352	REDUCE cov: 82 ft: 95 corp: 5/77b lim: 21 exec/s: 0 rss: 56Mb L: 3/21 MS: 3 ChangeBit-ShuffleBytes-EraseBytes-
+#358	REDUCE cov: 82 ft: 95 corp: 5/76b lim: 21 exec/s: 0 rss: 56Mb L: 2/21 MS: 1 EraseBytes-
+#774	REDUCE cov: 82 ft: 95 corp: 5/75b lim: 25 exec/s: 0 rss: 56Mb L: 1/21 MS: 1 EraseBytes-
+#820	REDUCE cov: 82 ft: 95 corp: 5/74b lim: 25 exec/s: 0 rss: 56Mb L: 19/21 MS: 1 EraseBytes-
+#861	REDUCE cov: 83 ft: 96 corp: 6/75b lim: 25 exec/s: 0 rss: 56Mb L: 1/21 MS: 1 ChangeByte-
+#2787	REDUCE cov: 83 ft: 96 corp: 6/70b lim: 43 exec/s: 0 rss: 56Mb L: 14/21 MS: 1 EraseBytes-
+#3533	REDUCE cov: 83 ft: 96 corp: 6/69b lim: 48 exec/s: 0 rss: 56Mb L: 13/21 MS: 1 EraseBytes-
+#4564	REDUCE cov: 83 ft: 96 corp: 6/68b lim: 58 exec/s: 0 rss: 56Mb L: 12/21 MS: 1 EraseBytes-
+#4885	REDUCE cov: 83 ft: 96 corp: 6/66b lim: 58 exec/s: 0 rss: 56Mb L: 10/21 MS: 1 EraseBytes-
+#5000	DONE   cov: 83 ft: 96 corp: 6/66b lim: 58 exec/s: 0 rss: 56Mb
+Done 5000 runs in 0 second(s)

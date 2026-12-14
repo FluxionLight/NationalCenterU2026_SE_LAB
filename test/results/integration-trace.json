@@ -1,0 +1,114 @@
+{
+  "method": "top-down through real HTTP; no service stubs",
+  "modules": [
+    "server",
+    "auth",
+    "application",
+    "members",
+    "entries",
+    "reporting",
+    "extras",
+    "storage",
+    "domain"
+  ],
+  "operations": [
+    {
+      "operation": "invite.create",
+      "http_status": 200
+    },
+    {
+      "operation": "invite.accept",
+      "http_status": 200
+    },
+    {
+      "operation": "books",
+      "http_status": 200
+    },
+    {
+      "operation": "categories",
+      "http_status": 200
+    },
+    {
+      "operation": "members",
+      "http_status": 200
+    },
+    {
+      "operation": "entry.create",
+      "http_status": 200
+    },
+    {
+      "operation": "entry.submit",
+      "http_status": 200
+    },
+    {
+      "operation": "entry.review",
+      "http_status": 200
+    },
+    {
+      "operation": "balance",
+      "http_status": 200
+    },
+    {
+      "operation": "grant.use",
+      "http_status": 200
+    },
+    {
+      "operation": "balance",
+      "http_status": 200
+    },
+    {
+      "operation": "settlement.create",
+      "http_status": 200
+    },
+    {
+      "operation": "settlements",
+      "http_status": 200
+    },
+    {
+      "operation": "budget.create",
+      "http_status": 200
+    },
+    {
+      "operation": "plan.create",
+      "http_status": 200
+    },
+    {
+      "operation": "plans",
+      "http_status": 200
+    },
+    {
+      "operation": "import.commit",
+      "http_status": 200
+    },
+    {
+      "operation": "import.commit",
+      "http_status": 200
+    },
+    {
+      "operation": "entries",
+      "http_status": 200
+    },
+    {
+      "operation": "statistics",
+      "http_status": 200
+    },
+    {
+      "operation": "member.leave",
+      "http_status": 200
+    },
+    {
+      "operation": "members",
+      "http_status": 200
+    },
+    {
+      "operation": "logs",
+      "http_status": 200
+    }
+  ],
+  "final_balance_cents": 0,
+  "effective_income_cents": 45000,
+  "effective_expense_cents": 45000,
+  "entries_including_drafts": 4,
+  "left_member_access_status": 403,
+  "database_integrity": "ok"
+}

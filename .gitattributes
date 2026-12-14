@@ -14,3 +14,8 @@
 *.jpg binary
 *.pdf binary
 *.zip binary
+# Preserve raw tool output and the context markers required by unified patches.
+analyze/*.patch -whitespace
+test/fuzz/logs/* -whitespace
+test/results/*.txt -whitespace
+test/results/*.xml -whitespace

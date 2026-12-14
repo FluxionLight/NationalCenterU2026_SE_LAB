@@ -1,0 +1,39 @@
+INFO: Instrumenting shared_ledger
+INFO: Instrumenting shared_ledger.application
+INFO: Instrumenting sqlite3
+INFO: Instrumenting sqlite3.dbapi2
+INFO: Instrumenting datetime
+INFO: Instrumenting shared_ledger.auth
+INFO: Instrumenting hashlib
+INFO: Instrumenting hmac
+INFO: Instrumenting secrets
+INFO: Instrumenting base64
+INFO: Instrumenting struct
+INFO: Instrumenting shared_ledger.domain
+INFO: Instrumenting shared_ledger.entries
+INFO: Instrumenting shared_ledger.reporting
+INFO: Instrumenting shared_ledger.storage
+INFO: Instrumenting importlib.resources
+INFO: Instrumenting importlib.resources._common
+INFO: Instrumenting importlib.resources.abc
+INFO: Instrumenting importlib.resources._functional
+INFO: Instrumenting shared_ledger.extras
+INFO: Instrumenting csv
+INFO: Instrumenting shared_ledger.members
+INFO: Instrumenting urllib
+INFO: Instrumenting urllib.parse
+INFO: Instrumenting ipaddress
+INFO: Instrumenting shared_ledger.demo
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 268190113
+/mnt/f/CLASSES/SE/test/fuzz/fuzz_target.py: Running 1 inputs 1 time(s) each.
+Running: /mnt/f/CLASSES/SE/test/fuzz/crashes/unicode/crash-2f8e476b87238fe40895296312c9daef8147b58f
+Executed /mnt/f/CLASSES/SE/test/fuzz/crashes/unicode/crash-2f8e476b87238fe40895296312c9daef8147b58f in 1 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

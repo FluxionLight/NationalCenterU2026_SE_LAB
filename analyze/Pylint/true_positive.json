@@ -1,0 +1,19 @@
+{
+  "tool": "Pylint",
+  "classification": "true_positive",
+  "reports": [
+    {
+      "id": "INJ-02",
+      "CWE": "CWE-476",
+      "name": "unsubscriptable-object",
+      "File": "test/injected/before.py",
+      "Line": 15,
+      "At": "    return record[\"amount\"]",
+      "message": "Value 'record' is unsubscriptable",
+      "scope": "injected",
+      "rule": "E1136",
+      "evidence": "test/unit/test_injected_repairs.py::test_null_dereference_replaced_by_explicit_guard"
+    }
+  ],
+  "count": 1
+}

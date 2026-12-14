@@ -1,0 +1,18 @@
+{
+  "tool": "Codex",
+  "classification": "false_positive",
+  "reports": [
+    {
+      "id": "CODEX-FP-01",
+      "CWE": "CWE-20",
+      "name": "数组 book_id 将进入数据库绑定并崩溃",
+      "File": "backend/shared_ledger/application.py",
+      "Line": 153,
+      "At": "context.member(book_id)",
+      "scope": "original",
+      "reason": "进一步检查 Context.member，发现 storage.py:77 已检查 book_id 为字符串。实际输入数组时返回 BusinessError，该初步判断为误报。",
+      "evidence": "test/results/before_reproductions.json: D01_QUERY_ID_TYPE"
+    }
+  ],
+  "count": 1
+}

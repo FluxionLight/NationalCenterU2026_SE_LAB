@@ -1,0 +1,62 @@
+
+ === Uncaught Python exception: ===
+Error: field larger than field limit (131072)
+Traceback (most recent call last):
+  File "/mnt/f/CLASSES/SE/tmp/replay-before/test/fuzz/fuzz_target.py", line 42, in test_one_input
+    APP.query(
+    ~~~~~~~~~^
+        TOKEN,
+        ^^^^^^
+        "import_preview",
+        ^^^^^^^^^^^^^^^^^
+        {"book_id": INFO["book_id"], "source": "atheris", "csv": value},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/f/CLASSES/SE/tmp/replay-before/backend/shared_ledger/application.py", line 171, in query
+    return ExtraService(context).import_preview(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/f/CLASSES/SE/tmp/replay-before/backend/shared_ledger/extras.py", line 111, in import_preview
+    reader.fieldnames is not None and required <= set(reader.fieldnames),
+    ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/csv.py", line 163, in fieldnames
+    self._fieldnames = next(self.reader)
+                       ~~~~^^^^^^^^^^^^^
+Error: field larger than field limit (131072)
+
+INFO: Instrumenting shared_ledger
+INFO: Instrumenting shared_ledger.application
+INFO: Instrumenting sqlite3
+INFO: Instrumenting sqlite3.dbapi2
+INFO: Instrumenting datetime
+INFO: Instrumenting shared_ledger.auth
+INFO: Instrumenting hashlib
+INFO: Instrumenting hmac
+INFO: Instrumenting secrets
+INFO: Instrumenting base64
+INFO: Instrumenting struct
+INFO: Instrumenting shared_ledger.domain
+INFO: Instrumenting shared_ledger.entries
+INFO: Instrumenting shared_ledger.reporting
+INFO: Instrumenting shared_ledger.storage
+INFO: Instrumenting importlib.resources
+INFO: Instrumenting importlib.resources._common
+INFO: Instrumenting importlib.resources.abc
+INFO: Instrumenting importlib.resources._functional
+INFO: Instrumenting shared_ledger.extras
+INFO: Instrumenting csv
+INFO: Instrumenting shared_ledger.members
+INFO: Instrumenting urllib
+INFO: Instrumenting urllib.parse
+INFO: Instrumenting ipaddress
+INFO: Instrumenting shared_ledger.demo
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2677441801
+/mnt/f/CLASSES/SE/tmp/replay-before/test/fuzz/fuzz_target.py: Running 1 inputs 1 time(s) each.
+Running: /mnt/f/CLASSES/SE/test/fuzz/crashes/csv/crash-583a5962b1ba01e6456ee7a66f208ce1b1e09560
+==709== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited

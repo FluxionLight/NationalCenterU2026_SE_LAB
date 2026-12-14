@@ -1,0 +1,57 @@
+{
+  "commit": "1f187e54ed3e6b52b7b7c2a1d9494d3433ff9304",
+  "files": {
+    "backend/shared_ledger/__init__.py": {
+      "sha256": "64536270da2b12042674bd68d3de340173b6c83fc275ef358f9f7b9affb62afa",
+      "lines": 3
+    },
+    "backend/shared_ledger/__main__.py": {
+      "sha256": "a0ceb01f14a459a5addb55eaf20db78629b3fb82bdacb0d0382e3e81c1e50e40",
+      "lines": 6
+    },
+    "backend/shared_ledger/application.py": {
+      "sha256": "50bfab4780aa960725cbbfc03ca36413c8fcb249b4c1f669e42a671b979f90bc",
+      "lines": 206
+    },
+    "backend/shared_ledger/auth.py": {
+      "sha256": "155afa87ac4cfb8056b586514445c6d7b94643ee2b30c1ad257d5cc1246f8841",
+      "lines": 104
+    },
+    "backend/shared_ledger/cli.py": {
+      "sha256": "72471ff0a2480753d862f846c004768576cbc38433ca181fbf1266dfd14f54d2",
+      "lines": 72
+    },
+    "backend/shared_ledger/demo.py": {
+      "sha256": "d13016d5ff64f6b9b3a6bd345bfb782f8598c9fe47ee94e9b331791a96c82ae5",
+      "lines": 107
+    },
+    "backend/shared_ledger/domain.py": {
+      "sha256": "33e0d64a088dd5259bee20d73211f6b5bf5cbe0e4e1dbf8faec417fde6f58420",
+      "lines": 194
+    },
+    "backend/shared_ledger/entries.py": {
+      "sha256": "4284a5ee4cd3cab1b4122aeff11ed168394b7eee4ed89893752ff99a7908bd2e",
+      "lines": 342
+    },
+    "backend/shared_ledger/extras.py": {
+      "sha256": "3d2746c4f1ce29a351762ff06381896d3bd517d2ee1449c995aba6d4da0d7009",
+      "lines": 191
+    },
+    "backend/shared_ledger/members.py": {
+      "sha256": "8d25496040ab5878ba01ab24a69ad17b8b33da8d1460da7fbe4643838fdf3ee7",
+      "lines": 215
+    },
+    "backend/shared_ledger/reporting.py": {
+      "sha256": "ab6fab0c8d2802e0d5e9b6c5a64d7ab722ccd6720398a4cee4f2e17b82ef466a",
+      "lines": 347
+    },
+    "backend/shared_ledger/server.py": {
+      "sha256": "84948fbd4cad0a2674937bf9cb533609d6d2d6d7443e122ff58c6f9c4837b957",
+      "lines": 148
+    },
+    "backend/shared_ledger/storage.py": {
+      "sha256": "e22019d01c0dc26ba8e3c86d2eb167a2a14863f06f3c6b7197cceb99806d601d",
+      "lines": 193
+    }
+  }
+}

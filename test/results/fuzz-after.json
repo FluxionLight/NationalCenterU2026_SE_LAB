@@ -1,0 +1,94 @@
+{
+  "tool": "Atheris 3.1.0",
+  "phase": "after",
+  "measured_at": "2026-12-14T08:46:25.607305+00:00",
+  "results": [
+    {
+      "target": "query",
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--exec",
+        "/mnt/f/CLASSES/SE/.venv-fuzz/bin/python3",
+        "/mnt/f/CLASSES/SE/test/fuzz/fuzz_target.py",
+        "query",
+        "/mnt/f/CLASSES/SE/tmp/fuzz/after/query",
+        "-runs=5000",
+        "-max_total_time=10",
+        "-max_len=180000",
+        "-timeout=3",
+        "-rss_limit_mb=1024",
+        "-seed=241220151",
+        "-artifact_prefix=/mnt/f/CLASSES/SE/test/fuzz/crashes/query/"
+      ],
+      "crash_artifacts": [
+        {
+          "file": "test/fuzz/crashes/query/crash-4e21b477e88e76105052708d72ee8af0bdaaed9f",
+          "bytes": 19,
+          "sha256": "acabfd0baa8fd005aeeeb505c307d705e844a29c781dd1070907f1b513bd3646"
+        }
+      ],
+      "corpus_files_after": 7
+    },
+    {
+      "target": "unicode",
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--exec",
+        "/mnt/f/CLASSES/SE/.venv-fuzz/bin/python3",
+        "/mnt/f/CLASSES/SE/test/fuzz/fuzz_target.py",
+        "unicode",
+        "/mnt/f/CLASSES/SE/tmp/fuzz/after/unicode",
+        "-runs=5000",
+        "-max_total_time=10",
+        "-max_len=180000",
+        "-timeout=3",
+        "-rss_limit_mb=1024",
+        "-seed=241220151",
+        "-artifact_prefix=/mnt/f/CLASSES/SE/test/fuzz/crashes/unicode/"
+      ],
+      "crash_artifacts": [
+        {
+          "file": "test/fuzz/crashes/unicode/crash-2f8e476b87238fe40895296312c9daef8147b58f",
+          "bytes": 8,
+          "sha256": "8c0c59dd0d275aadcd462a5fe12eb352cbdfeaf961eae4f85a4660521df7d2f5"
+        }
+      ],
+      "corpus_files_after": 14
+    },
+    {
+      "target": "csv",
+      "exit_code": 0,
+      "command": [
+        "wsl",
+        "-d",
+        "Ubuntu",
+        "--exec",
+        "/mnt/f/CLASSES/SE/.venv-fuzz/bin/python3",
+        "/mnt/f/CLASSES/SE/test/fuzz/fuzz_target.py",
+        "csv",
+        "/mnt/f/CLASSES/SE/tmp/fuzz/after/csv",
+        "-runs=5000",
+        "-max_total_time=10",
+        "-max_len=180000",
+        "-timeout=3",
+        "-rss_limit_mb=1024",
+        "-seed=241220151",
+        "-artifact_prefix=/mnt/f/CLASSES/SE/test/fuzz/crashes/csv/"
+      ],
+      "crash_artifacts": [
+        {
+          "file": "test/fuzz/crashes/csv/crash-583a5962b1ba01e6456ee7a66f208ce1b1e09560",
+          "bytes": 131141,
+          "sha256": "82b09cb179bcdee9d99d3f1e10e794e0438686881388e15c264420effb6045cb"
+        }
+      ],
+      "corpus_files_after": 45
+    }
+  ]
+}

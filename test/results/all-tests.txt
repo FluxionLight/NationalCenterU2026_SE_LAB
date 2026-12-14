@@ -1,0 +1,24 @@
+..................................................... [ 42%]
+........................................................................ [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.6-final-0 _______________
+
+Name                                   Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------
+backend\shared_ledger\__init__.py          1      0      0      0   100%
+backend\shared_ledger\__main__.py          3      3      2      0     0%
+backend\shared_ledger\application.py     107     11     38      4    87%
+backend\shared_ledger\auth.py             48      0      0      0   100%
+backend\shared_ledger\cli.py              58     58     12      0     0%
+backend\shared_ledger\demo.py             39      1      8      1    96%
+backend\shared_ledger\domain.py           98      0      2      0   100%
+backend\shared_ledger\entries.py         158      0     18      1    99%
+backend\shared_ledger\extras.py           98      2     10      0    98%
+backend\shared_ledger\members.py         104     20     14      3    79%
+backend\shared_ledger\reporting.py       149      7     50      5    94%
+backend\shared_ledger\server.py          100      7     14      1    93%
+backend\shared_ledger\storage.py          96      0      4      0   100%
+------------------------------------------------------------------------
+TOTAL                                   1059    109    172     15    88%
+Coverage JSON written to file test/results/all-coverage.json
+125 passed, 19 subtests passed in 12.50s

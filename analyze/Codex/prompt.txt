@@ -1,0 +1,25 @@
+工具：Codex 当前会话
+日期：2026-12-14
+用途：本轮分段阅读和复现时采用的分析指令。
+
+根据实验四要求，对多人共享记账系统的关键代码进行缺陷分析。
+输入为 analyze/baseline.json 所列提交与文件，以及 test/injected/before.py 的隔离植入样例。
+重点检查 Application 入口、字段类型、UTF-8 编码、CSV 解析、成员权限、单次授权与事务更新。
+每个发现说明文件和原始位置、触发输入、预期行为、实际路径及修复建议。
+使用实际运行和已有保护条件检查初步判断，分别记录真实缺陷与误报。
+同时分析无盐弱散列、None 解引用和 shell 命令拼接这三项植入样例。
+精选五条模型报告进入 TP/FP 对照，保留其余观察和复现证据。
+
+输入定位：
+backend/shared_ledger/application.py
+backend/shared_ledger/domain.py
+backend/shared_ledger/auth.py
+backend/shared_ledger/entries.py
+backend/shared_ledger/extras.py
+backend/shared_ledger/storage.py
+backend/shared_ledger/members.py
+backend/shared_ledger/reporting.py
+backend/shared_ledger/server.py
+test/injected/before.py
+
+原始版本的五个修改文件保存在 analyze/before，其他文件可按 baseline.json 中的提交及散列复核。

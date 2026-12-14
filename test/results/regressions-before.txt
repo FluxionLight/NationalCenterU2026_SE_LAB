@@ -1,0 +1,459 @@
+FFFFF.FFFFFFFFFFF..F                                                     [100%]
+================================== FAILURES ===================================
+_______________ test_d01_false_query_payload_rejected[payload0] _______________
+
+ledger = (<shared_ledger.application.Application object at 0x00000180276F1E50>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+payload = []
+
+    @pytest.mark.parametrize("payload", [[], False, 0, ""])
+    def test_d01_false_query_payload_rejected(ledger, payload):
+        app, _, tokens = ledger
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:11: Failed
+________________ test_d01_false_query_payload_rejected[False] _________________
+
+ledger = (<shared_ledger.application.Application object at 0x00000180276F2710>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+payload = False
+
+    @pytest.mark.parametrize("payload", [[], False, 0, ""])
+    def test_d01_false_query_payload_rejected(ledger, payload):
+        app, _, tokens = ledger
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:11: Failed
+__________________ test_d01_false_query_payload_rejected[0] ___________________
+
+ledger = (<shared_ledger.application.Application object at 0x000001802766AD70>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+payload = 0
+
+    @pytest.mark.parametrize("payload", [[], False, 0, ""])
+    def test_d01_false_query_payload_rejected(ledger, payload):
+        app, _, tokens = ledger
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:11: Failed
+___________________ test_d01_false_query_payload_rejected[] ___________________
+
+ledger = (<shared_ledger.application.Application object at 0x000001802766B820>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+payload = ''
+
+    @pytest.mark.parametrize("payload", [[], False, 0, ""])
+    def test_d01_false_query_payload_rejected(ledger, payload):
+        app, _, tokens = ledger
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:11: Failed
+_________________ test_d01_non_scalar_filters_rejected[state] _________________
+
+ledger = (<shared_ledger.application.Application object at 0x00000180276A05F0>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+field = 'state'
+
+    @pytest.mark.parametrize("field", ["state", "kind", "owner_id", "category_id"])
+    def test_d01_non_scalar_filters_rejected(ledger, field):
+        app, info, tokens = ledger
+        with pytest.raises(BusinessError):
+>           app.query(tokens["zhou"], "entries", {"book_id": info["book_id"], field: {"x": 1}})
+
+test\unit\test_regressions.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\application.py:165: in query
+    return filtered[name](book_id, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <shared_ledger.reporting.QueryService object at 0x000001802768B350>
+book_id = '5d4e230c1a16116336aad868'
+filters = {'book_id': '5d4e230c1a16116336aad868', 'state': {'x': 1}}
+
+    def entries(self, book_id: str, filters: dict) -> dict:
+        """Intersect filters and paginate without broadening an empty result."""
+        self.ctx.member(book_id)
+        clauses = ["e.book_id=?"]
+        parameters = [book_id]
+        for key, column in {
+            "category_id": "r.category_id",
+            "owner_id": "r.owner_id",
+            "state": "e.state",
+            "kind": "e.kind",
+        }.items():
+            if filters.get(key):
+                if key == "state":
+>                   require(filters[key] in {item.value for item in EntryState}, "审核状态无效")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+
+backend\shared_ledger\reporting.py:164: TypeError
+_______________ test_d01_non_scalar_filters_rejected[owner_id] ________________
+
+ledger = (<shared_ledger.application.Application object at 0x000001802768AAD0>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+field = 'owner_id'
+
+    @pytest.mark.parametrize("field", ["state", "kind", "owner_id", "category_id"])
+    def test_d01_non_scalar_filters_rejected(ledger, field):
+        app, info, tokens = ledger
+        with pytest.raises(BusinessError):
+>           app.query(tokens["zhou"], "entries", {"book_id": info["book_id"], field: {"x": 1}})
+
+test\unit\test_regressions.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\application.py:165: in query
+    return filtered[name](book_id, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <shared_ledger.reporting.QueryService object at 0x0000018027702F50>
+book_id = '5d4e230c1a16116336aad868'
+filters = {'book_id': '5d4e230c1a16116336aad868', 'owner_id': {'x': 1}}
+
+    def entries(self, book_id: str, filters: dict) -> dict:
+        """Intersect filters and paginate without broadening an empty result."""
+        self.ctx.member(book_id)
+        clauses = ["e.book_id=?"]
+        parameters = [book_id]
+        for key, column in {
+            "category_id": "r.category_id",
+            "owner_id": "r.owner_id",
+            "state": "e.state",
+            "kind": "e.kind",
+        }.items():
+            if filters.get(key):
+                if key == "state":
+                    require(filters[key] in {item.value for item in EntryState}, "审核状态无效")
+                if key == "kind":
+                    require(filters[key] in ("income", "expense"), "收支方向无效")
+                clauses.append(f"{column}=?")
+                parameters.append(filters[key])
+        start = day(filters["start"]) if filters.get("start") else None
+        end = day(filters["end"]) if filters.get("end") else None
+        require(not start or not end or start <= end, "开始日期不能晚于结束日期")
+        minimum = money(filters["minimum"]) if filters.get("minimum") else None
+        maximum = money(filters["maximum"]) if filters.get("maximum") else None
+        require(minimum is None or maximum is None or minimum <= maximum, "金额区间上下限颠倒")
+        for column, operator, value in [
+            ("r.occurred_on", ">=", start),
+            ("r.occurred_on", "<=", end),
+            ("r.cents", ">=", minimum),
+            ("r.cents", "<=", maximum),
+        ]:
+            if value is not None:
+                clauses.append(f"{column}{operator}?")
+                parameters.append(value)
+        base = """
+            FROM entries e JOIN revisions r ON r.entry_id=e.id AND r.number=e.revision
+            LEFT JOIN categories c ON c.id=r.category_id
+            LEFT JOIN members m ON m.id=r.owner_id LEFT JOIN users u ON u.id=m.user_id
+            WHERE """ + " AND ".join(clauses)
+>       count = self.ctx.db.execute("SELECT COUNT(*) " + base, parameters).fetchone()[0]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: Error binding parameter 2: type 'dict' is not supported
+
+backend\shared_ledger\reporting.py:189: ProgrammingError
+______________ test_d01_non_scalar_filters_rejected[category_id] ______________
+
+ledger = (<shared_ledger.application.Application object at 0x000001802769C550>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+field = 'category_id'
+
+    @pytest.mark.parametrize("field", ["state", "kind", "owner_id", "category_id"])
+    def test_d01_non_scalar_filters_rejected(ledger, field):
+        app, info, tokens = ledger
+        with pytest.raises(BusinessError):
+>           app.query(tokens["zhou"], "entries", {"book_id": info["book_id"], field: {"x": 1}})
+
+test\unit\test_regressions.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\application.py:165: in query
+    return filtered[name](book_id, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <shared_ledger.reporting.QueryService object at 0x000001802769C250>
+book_id = '5d4e230c1a16116336aad868'
+filters = {'book_id': '5d4e230c1a16116336aad868', 'category_id': {'x': 1}}
+
+    def entries(self, book_id: str, filters: dict) -> dict:
+        """Intersect filters and paginate without broadening an empty result."""
+        self.ctx.member(book_id)
+        clauses = ["e.book_id=?"]
+        parameters = [book_id]
+        for key, column in {
+            "category_id": "r.category_id",
+            "owner_id": "r.owner_id",
+            "state": "e.state",
+            "kind": "e.kind",
+        }.items():
+            if filters.get(key):
+                if key == "state":
+                    require(filters[key] in {item.value for item in EntryState}, "审核状态无效")
+                if key == "kind":
+                    require(filters[key] in ("income", "expense"), "收支方向无效")
+                clauses.append(f"{column}=?")
+                parameters.append(filters[key])
+        start = day(filters["start"]) if filters.get("start") else None
+        end = day(filters["end"]) if filters.get("end") else None
+        require(not start or not end or start <= end, "开始日期不能晚于结束日期")
+        minimum = money(filters["minimum"]) if filters.get("minimum") else None
+        maximum = money(filters["maximum"]) if filters.get("maximum") else None
+        require(minimum is None or maximum is None or minimum <= maximum, "金额区间上下限颠倒")
+        for column, operator, value in [
+            ("r.occurred_on", ">=", start),
+            ("r.occurred_on", "<=", end),
+            ("r.cents", ">=", minimum),
+            ("r.cents", "<=", maximum),
+        ]:
+            if value is not None:
+                clauses.append(f"{column}{operator}?")
+                parameters.append(value)
+        base = """
+            FROM entries e JOIN revisions r ON r.entry_id=e.id AND r.number=e.revision
+            LEFT JOIN categories c ON c.id=r.category_id
+            LEFT JOIN members m ON m.id=r.owner_id LEFT JOIN users u ON u.id=m.user_id
+            WHERE """ + " AND ".join(clauses)
+>       count = self.ctx.db.execute("SELECT COUNT(*) " + base, parameters).fetchone()[0]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: Error binding parameter 2: type 'dict' is not supported
+
+backend\shared_ledger\reporting.py:189: ProgrammingError
+________________________ test_d01_invalid_command_kind ________________________
+
+ledger = (<shared_ledger.application.Application object at 0x0000018027702F50>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+
+    def test_d01_invalid_command_kind(ledger):
+        app, info, tokens = ledger
+        with pytest.raises(BusinessError):
+>           app.command(tokens["zhou"], "entry.create",
+                        {"book_id": info["book_id"], "kind": []}, identifier())
+
+test\unit\test_regressions.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\application.py:81: in command
+    result = getattr(service(context), method)(payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\shared_ledger\entries.py:80: in create
+    revision = revision_input(self.ctx, book_id, data)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+context = <shared_ledger.storage.Context object at 0x00000180276932A0>
+book_id = '5d4e230c1a16116336aad868'
+data = {'book_id': '5d4e230c1a16116336aad868', 'kind': []}, complete = False
+historical = False
+
+    def revision_input(context, book_id: str, data: dict, *, complete=False, historical=False) -> dict:
+        """Validate all ingestion paths against the same monetary and ledger rules."""
+        kind = data.get("kind")
+>       require(kind in KINDS, "请选择收入或支出")
+                ^^^^^^^^^^^^^
+E       TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+
+backend\shared_ledger\entries.py:25: TypeError
+______________ test_d02_text_rejects_unpaired_surrogates[\ud800] ______________
+
+value = '\ud800'
+
+    @pytest.mark.parametrize("value", ["\ud800", "\udfff", "prefix\ud800suffix"])
+    def test_d02_text_rejects_unpaired_surrogates(value):
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:31: Failed
+______________ test_d02_text_rejects_unpaired_surrogates[\udfff] ______________
+
+value = '\udfff'
+
+    @pytest.mark.parametrize("value", ["\ud800", "\udfff", "prefix\ud800suffix"])
+    def test_d02_text_rejects_unpaired_surrogates(value):
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:31: Failed
+________ test_d02_text_rejects_unpaired_surrogates[prefix\ud800suffix] ________
+
+value = 'prefix\ud800suffix'
+
+    @pytest.mark.parametrize("value", ["\ud800", "\udfff", "prefix\ud800suffix"])
+    def test_d02_text_rejects_unpaired_surrogates(value):
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:31: Failed
+___________________ test_d02_digest_rejects_invalid_unicode ___________________
+
+    def test_d02_digest_rejects_invalid_unicode():
+        with pytest.raises(BusinessError):
+>           digest("\ud800")
+
+test\unit\test_regressions.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '\ud800'
+
+    def digest(value: str) -> str:
+        """Hash session and invitation bearer secrets before lookup."""
+>       return hashlib.sha256(value.encode("utf-8")).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 0: surrogates not allowed
+
+backend\shared_ledger\domain.py:64: UnicodeEncodeError
+__________________________ test_d02_password_unicode __________________________
+
+ledger = (<shared_ledger.application.Application object at 0x00000180276358B0>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+
+    def test_d02_password_unicode(ledger):
+        app, _, _ = ledger
+        with pytest.raises(BusinessError):
+>           app.auth.login("zhou", "\ud800abcdefg")
+
+test\unit\test_regressions.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\auth.py:67: in login
+    actual = password_hash(password, salt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+password = '\ud800abcdefg', salt = 'a7947b0923968331889cff37f9f801c5'
+
+    def password_hash(password: str, salt: str) -> str:
+        """Use a unique salt and a deliberately expensive standard password KDF."""
+        return hashlib.pbkdf2_hmac(
+>           "sha256", password.encode("utf-8"), bytes.fromhex(salt), ITERATIONS
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+        ).hex()
+E       UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 0: surrogates not allowed
+
+backend\shared_ledger\auth.py:17: UnicodeEncodeError
+__________________________ test_d02_command_unicode ___________________________
+
+ledger = (<shared_ledger.application.Application object at 0x00000180277C08C0>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+
+    def test_d02_command_unicode(ledger):
+        app, _, tokens = ledger
+        with pytest.raises(BusinessError):
+>           app.command(tokens["zhou"], "book.create", {"name": "\ud800"}, identifier())
+
+test\unit\test_regressions.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\application.py:56: in command
+    fingerprint = digest(encode({"action": action, "payload": payload}))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '{"action":"book.create","payload":{"name":"\ud800"}}'
+
+    def digest(value: str) -> str:
+        """Hash session and invitation bearer secrets before lookup."""
+>       return hashlib.sha256(value.encode("utf-8")).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 43: surrogates not allowed
+
+backend\shared_ledger\domain.py:64: UnicodeEncodeError
+_______________ test_d03_oversized_csv_header_is_business_error _______________
+
+ledger = (<shared_ledger.application.Application object at 0x0000018027630210>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+
+    def test_d03_oversized_csv_header_is_business_error(ledger):
+        app, info, tokens = ledger
+        with pytest.raises(BusinessError):
+>           app.query(tokens["zhou"], "import_preview", {
+                "book_id": info["book_id"], "source": "edge",
+                "csv": "x" * 131073 + ",kind,amount,category,date,note\na,income,1,共同存入,2026-12-14,n",
+            })
+
+test\unit\test_regressions.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\shared_ledger\application.py:171: in query
+    return ExtraService(context).import_preview(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\shared_ledger\extras.py:111: in import_preview
+    reader.fieldnames is not None and required <= set(reader.fieldnames),
+    ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <csv.DictReader object at 0x00000180276EC830>
+
+    @property
+    def fieldnames(self):
+        if self._fieldnames is None:
+            try:
+>               self._fieldnames = next(self.reader)
+                                   ^^^^^^^^^^^^^^^^^
+E               _csv.Error: field larger than field limit (131072)
+
+C:\Python314\Lib\csv.py:163: Error
+___________________ test_d03_duplicate_csv_headers_rejected ___________________
+
+ledger = (<shared_ledger.application.Application object at 0x0000018027633CB0>, {'book_id': '5d4e230c1a16116336aad868', 'income...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+
+    def test_d03_duplicate_csv_headers_rejected(ledger):
+        app, info, tokens = ledger
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_regressions.py:64: Failed
+_______________ test_http_returns_400_and_remains_healthy[csv] ________________
+
+http = (<function http.<locals>.request at 0x00000180278135E0>, <shared_ledger.application.Application object at 0x0000018026...x8oZWk', 'lin': '0JWTAzmbCVr4gL5uzeJJBXvIQRA7JWYb9XUOjFewcY0', 'xuyan': 'UPW8z7Z2MhqBtetbYnbRs5M2ip1YRa5qVZaB4imlinQ'})
+case = 'csv'
+
+    @pytest.mark.parametrize("case", ["query", "unicode", "csv"])
+    def test_http_returns_400_and_remains_healthy(http, case):
+        request, app, info, _ = http
+        if case == "query":
+            route, body = "/api/query", {"name": "entries", "payload": {
+                "book_id": info["book_id"], "state": {"x": 1}}}
+        elif case == "unicode":
+            route, body = "/api/login", {"username": "zhou", "password": "\ud800abcdefg"}
+        else:
+            route, body = "/api/query", {"name": "import_preview", "payload": {
+                "book_id": info["book_id"], "source": "edge", "csv": "x" * 131073 + ",kind"}}
+        status, error = request(route, body)
+>       assert status == 400
+E       assert 500 == 400
+
+test\integration\test_http_reliability.py:18: AssertionError
+------------------------------ Captured log call ------------------------------
+ERROR    shared_ledger.server:server.py:143 Unexpected application error
+Traceback (most recent call last):
+  File "F:\CLASSES\SE\backend\shared_ledger\server.py", line 127, in do_POST
+    result = self.application.query(token, data.get("name"), data.get("payload"))
+  File "F:\CLASSES\SE\backend\shared_ledger\application.py", line 171, in query
+    return ExtraService(context).import_preview(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\CLASSES\SE\backend\shared_ledger\extras.py", line 111, in import_preview
+    reader.fieldnames is not None and required <= set(reader.fieldnames),
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\csv.py", line 163, in fieldnames
+    self._fieldnames = next(self.reader)
+                       ~~~~^^^^^^^^^^^^^
+_csv.Error: field larger than field limit (131072)
+=========================== short test summary info ===========================
+FAILED test/unit/test_regressions.py::test_d01_false_query_payload_rejected[payload0]
+FAILED test/unit/test_regressions.py::test_d01_false_query_payload_rejected[False]
+FAILED test/unit/test_regressions.py::test_d01_false_query_payload_rejected[0]
+FAILED test/unit/test_regressions.py::test_d01_false_query_payload_rejected[]
+FAILED test/unit/test_regressions.py::test_d01_non_scalar_filters_rejected[state]
+FAILED test/unit/test_regressions.py::test_d01_non_scalar_filters_rejected[owner_id]
+FAILED test/unit/test_regressions.py::test_d01_non_scalar_filters_rejected[category_id]
+FAILED test/unit/test_regressions.py::test_d01_invalid_command_kind - TypeErr...
+FAILED test/unit/test_regressions.py::test_d02_text_rejects_unpaired_surrogates[\ud800]
+FAILED test/unit/test_regressions.py::test_d02_text_rejects_unpaired_surrogates[\udfff]
+FAILED test/unit/test_regressions.py::test_d02_text_rejects_unpaired_surrogates[prefix\ud800suffix]
+FAILED test/unit/test_regressions.py::test_d02_digest_rejects_invalid_unicode
+FAILED test/unit/test_regressions.py::test_d02_password_unicode - UnicodeEnco...
+FAILED test/unit/test_regressions.py::test_d02_command_unicode - UnicodeEncod...
+FAILED test/unit/test_regressions.py::test_d03_oversized_csv_header_is_business_error
+FAILED test/unit/test_regressions.py::test_d03_duplicate_csv_headers_rejected
+FAILED test/integration/test_http_reliability.py::test_http_returns_400_and_remains_healthy[csv]
+17 failed, 3 passed in 3.40s

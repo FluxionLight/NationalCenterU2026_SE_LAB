@@ -6,7 +6,7 @@ import re
 import secrets
 from datetime import UTC, datetime, timedelta
 
-from shared_ledger.domain import digest, identifier, now, require, text
+from shared_ledger.domain import digest, identifier, now, require, text, utf8
 
 ITERATIONS = 310_000
 
@@ -14,7 +14,7 @@ ITERATIONS = 310_000
 def password_hash(password: str, salt: str) -> str:
     """Use a unique salt and a deliberately expensive standard password KDF."""
     return hashlib.pbkdf2_hmac(
-        "sha256", password.encode("utf-8"), bytes.fromhex(salt), ITERATIONS
+        "sha256", utf8(password, "密码"), bytes.fromhex(salt), ITERATIONS
     ).hex()
 
 
