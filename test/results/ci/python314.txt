@@ -1,0 +1,637 @@
+2026-12-14T09:04:55.4801339Z Current runner version: '2.338.2'
+2026-12-14T09:04:55.4820650Z ##[group]Runner Image Provisioner
+2026-12-14T09:04:55.4821382Z Hosted Compute Agent
+2026-12-14T09:04:55.4821920Z Version: 20261111.635
+2026-12-14T09:04:55.4822477Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T09:04:55.4823075Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T09:04:55.4823698Z Worker ID: {5eb970b6-bf1b-4c97-9610-7ea686978a1f}
+2026-12-14T09:04:55.4824275Z Region: centralus
+2026-12-14T09:04:55.4824708Z Cloud: Azure
+2026-12-14T09:04:55.4825179Z ##[endgroup]
+2026-12-14T09:04:55.4826263Z ##[group]Operating System
+2026-12-14T09:04:55.4826783Z Ubuntu
+2026-12-14T09:04:55.4827584Z 26.04.1
+2026-12-14T09:04:55.4828015Z LTS
+2026-12-14T09:04:55.4828458Z ##[endgroup]
+2026-12-14T09:04:55.4828904Z ##[group]Runner Image
+2026-12-14T09:04:55.4829736Z Image: ubuntu-26.04
+2026-12-14T09:04:55.4830222Z Version: 20261129.15.1
+2026-12-14T09:04:55.4831308Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T09:04:55.4832558Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T09:04:55.4833400Z ##[endgroup]
+2026-12-14T09:04:55.4834292Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T09:04:55.4836225Z Contents: read
+2026-12-14T09:04:55.4836709Z Metadata: read
+2026-12-14T09:04:55.4837466Z ##[endgroup]
+2026-12-14T09:04:55.4839516Z Secret source: Actions
+2026-12-14T09:04:55.4840332Z Cache mode: write
+2026-12-14T09:04:55.4840928Z Prepare workflow directory
+2026-12-14T09:04:55.5148345Z Prepare all required actions
+2026-12-14T09:04:55.5205107Z Getting action download info
+2026-12-14T09:04:55.8994449Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-14T09:04:56.0026080Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-14T09:04:56.1303089Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T09:04:56.4305289Z Complete job name: Python 3.14 checks
+2026-12-14T09:04:56.5133435Z ##[group]Run actions/checkout@v6
+2026-12-14T09:04:56.5134615Z with:
+2026-12-14T09:04:56.5135539Z   repository: FluxionLight/NationalCenterU2026_SE_LAB
+2026-12-14T09:04:56.5143497Z   token: ***
+2026-12-14T09:04:56.5144302Z   ssh-strict: true
+2026-12-14T09:04:56.5145164Z   ssh-user: git
+2026-12-14T09:04:56.5145999Z   persist-credentials: true
+2026-12-14T09:04:56.5146887Z   clean: true
+2026-12-14T09:04:56.5147923Z   sparse-checkout-cone-mode: true
+2026-12-14T09:04:56.5148885Z   fetch-depth: 1
+2026-12-14T09:04:56.5149700Z   fetch-tags: false
+2026-12-14T09:04:56.5150564Z   show-progress: true
+2026-12-14T09:04:56.5151390Z   lfs: false
+2026-12-14T09:04:56.5152155Z   submodules: false
+2026-12-14T09:04:56.5152994Z   set-safe-directory: true
+2026-12-14T09:04:56.5153965Z   allow-unsafe-pr-checkout: false
+2026-12-14T09:04:56.5155118Z ##[endgroup]
+2026-12-14T09:04:56.7331237Z Syncing repository: FluxionLight/NationalCenterU2026_SE_LAB
+2026-12-14T09:04:56.7335390Z ##[group]Getting Git version info
+2026-12-14T09:04:56.7338152Z Working directory is '/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB'
+2026-12-14T09:04:56.7341442Z [command]/usr/bin/git version
+2026-12-14T09:04:56.7342935Z git version 2.56.1
+2026-12-14T09:04:56.7349022Z ##[endgroup]
+2026-12-14T09:04:56.7364639Z Temporarily overriding HOME='/home/runner/work/_temp/979a7551-8efb-468f-bc40-dcc0d1b94926' before making global git config changes
+2026-12-14T09:04:56.7369404Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T09:04:56.7373279Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB
+2026-12-14T09:04:56.7434225Z Deleting the contents of '/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB'
+2026-12-14T09:04:56.7437845Z ##[group]Determining repository object format
+2026-12-14T09:04:56.7440892Z ##[endgroup]
+2026-12-14T09:04:56.7442750Z ##[group]Initializing the repository
+2026-12-14T09:04:56.7445034Z [command]/usr/bin/git init /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB
+2026-12-14T09:04:56.7524265Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T09:04:56.7527075Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T09:04:56.7529698Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T09:04:56.7531634Z hint: call:
+2026-12-14T09:04:56.7532664Z hint:
+2026-12-14T09:04:56.7534005Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T09:04:56.7535570Z hint:
+2026-12-14T09:04:56.7537185Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T09:04:56.7539510Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T09:04:56.7541362Z hint:
+2026-12-14T09:04:56.7542417Z hint: 	git branch -m <name>
+2026-12-14T09:04:56.7544000Z hint:
+2026-12-14T09:04:56.7545658Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T09:04:56.7550195Z Initialized empty Git repository in /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git/
+2026-12-14T09:04:56.7555142Z [command]/usr/bin/git remote add origin https://github.com/FluxionLight/NationalCenterU2026_SE_LAB
+2026-12-14T09:04:56.7580917Z ##[endgroup]
+2026-12-14T09:04:56.7583206Z ##[group]Disabling automatic garbage collection
+2026-12-14T09:04:56.7584777Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T09:04:56.7606603Z ##[endgroup]
+2026-12-14T09:04:56.7609142Z ##[group]Setting up auth
+2026-12-14T09:04:56.7610624Z Removing SSH command configuration
+2026-12-14T09:04:56.7612701Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:04:56.7639467Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:04:56.8000144Z Removing HTTP extra header
+2026-12-14T09:04:56.8002295Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:04:56.8026189Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:04:56.8233054Z Removing includeIf entries pointing to credentials config files
+2026-12-14T09:04:56.8237900Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:04:56.8264522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:04:56.8451885Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T09:04:56.8483224Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git.path /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:04:56.8509195Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:04:56.8537699Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:04:56.8567315Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:04:56.8589962Z ##[endgroup]
+2026-12-14T09:04:56.8592370Z ##[group]Fetching the repository
+2026-12-14T09:04:56.8598144Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +59227594c4651b99510ad165ec53a7c4c0573fff:refs/remotes/origin/main
+2026-12-14T09:04:57.3828450Z From https://github.com/FluxionLight/NationalCenterU2026_SE_LAB
+2026-12-14T09:04:57.3829967Z  * [new ref]         59227594c4651b99510ad165ec53a7c4c0573fff -> origin/main
+2026-12-14T09:04:57.3838506Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-14T09:04:57.3858907Z   origin/main
+2026-12-14T09:04:57.3866150Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-14T09:04:57.3884481Z 59227594c4651b99510ad165ec53a7c4c0573fff
+2026-12-14T09:04:57.3887999Z ##[endgroup]
+2026-12-14T09:04:57.3888996Z ##[group]Determining the checkout info
+2026-12-14T09:04:57.3890204Z ##[endgroup]
+2026-12-14T09:04:57.3893869Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T09:04:57.3934486Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T09:04:57.3956850Z ##[group]Checking out the ref
+2026-12-14T09:04:57.3960127Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-14T09:04:57.4107666Z Switched to a new branch 'main'
+2026-12-14T09:04:57.4110604Z branch 'main' set up to track 'origin/main'.
+2026-12-14T09:04:57.4115002Z ##[endgroup]
+2026-12-14T09:04:57.4148768Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T09:04:57.4166260Z 59227594c4651b99510ad165ec53a7c4c0573fff
+2026-12-14T09:04:57.4419411Z ##[group]Run actions/setup-python@v6
+2026-12-14T09:04:57.4419861Z with:
+2026-12-14T09:04:57.4420200Z   python-version: 3.14
+2026-12-14T09:04:57.4420556Z   cache: pip
+2026-12-14T09:04:57.4420926Z   cache-dependency-path: requirements-dev.txt
+2026-12-14T09:04:57.4421356Z   check-latest: false
+2026-12-14T09:04:57.4424202Z   token: ***
+2026-12-14T09:04:57.4424540Z   update-environment: true
+2026-12-14T09:04:57.4424925Z   allow-prereleases: false
+2026-12-14T09:04:57.4425308Z   freethreaded: false
+2026-12-14T09:04:57.4425658Z ##[endgroup]
+2026-12-14T09:04:57.5554921Z ##[group]Installed versions
+2026-12-14T09:04:57.5644530Z Successfully set up CPython (3.14.10)
+2026-12-14T09:04:57.5645641Z ##[endgroup]
+2026-12-14T09:04:57.5928257Z [command]/opt/hostedtoolcache/Python/3.14.10/x64/bin/pip cache dir
+2026-12-14T09:04:59.1167735Z /home/runner/.cache/pip
+2026-12-14T09:04:59.2793575Z Cache hit for restore-key: setup-python-Linux-x64-26.04-Ubuntu-python-3.14.10-pip-aabbe8ec013a84147ee2cb168d030fe474316f3573a401e1fac127aaa0acde1c
+2026-12-14T09:05:00.0659235Z Received 60064516 of 60064516 (100.0%), 90.4 MBs/sec
+2026-12-14T09:05:00.0660252Z Cache Size: ~57 MB (60064516 B)
+2026-12-14T09:05:00.0686053Z [command]/usr/bin/tar -xf /home/runner/work/_temp/07348546-1151-4ec4-8726-18bffa831ecb/cache.tzst -P -C /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB --use-compress-program unzstd
+2026-12-14T09:05:00.1323374Z Cache restored successfully
+2026-12-14T09:05:00.1344212Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.14.10-pip-aabbe8ec013a84147ee2cb168d030fe474316f3573a401e1fac127aaa0acde1c
+2026-12-14T09:05:00.1502569Z ##[group]Run python -m pip install -r requirements-dev.txt
+2026-12-14T09:05:00.1503123Z python -m pip install -r requirements-dev.txt
+2026-12-14T09:05:00.1529996Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:05:00.1530337Z env:
+2026-12-14T09:05:00.1530670Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:00.1531165Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:00.1531627Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:00.1532040Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:00.1532446Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:00.1532889Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:00.1533239Z ##[endgroup]
+2026-12-14T09:05:01.1159661Z Collecting build==1.6.1 (from -r requirements-dev.txt (line 1))
+2026-12-14T09:05:01.1169155Z   Using cached build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+2026-12-14T09:05:01.1625225Z Collecting setuptools==84.2.1 (from -r requirements-dev.txt (line 2))
+2026-12-14T09:05:01.1635028Z   Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+2026-12-14T09:05:01.1730031Z Collecting wheel==0.48.0 (from -r requirements-dev.txt (line 3))
+2026-12-14T09:05:01.1738518Z   Using cached wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-14T09:05:01.1866597Z Collecting pylint==4.1.4 (from -r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.1875112Z   Using cached pylint-4.1.4-py3-none-any.whl.metadata (12 kB)
+2026-12-14T09:05:01.4079842Z Collecting ruff==0.17.6 (from -r requirements-dev.txt (line 5))
+2026-12-14T09:05:01.4091496Z   Using cached ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-12-14T09:05:01.4154379Z Collecting bandit==1.9.4 (from -r requirements-dev.txt (line 6))
+2026-12-14T09:05:01.4165095Z   Using cached bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+2026-12-14T09:05:01.4284176Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 7))
+2026-12-14T09:05:01.4293449Z   Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-14T09:05:01.4349683Z Collecting pytest-cov==7.1.0 (from -r requirements-dev.txt (line 8))
+2026-12-14T09:05:01.4358851Z   Using cached pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+2026-12-14T09:05:01.7495433Z Collecting hypothesis==6.173.3 (from -r requirements-dev.txt (line 9))
+2026-12-14T09:05:01.7510785Z   Using cached hypothesis-6.173.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+2026-12-14T09:05:01.7604723Z Collecting atheris==3.1.0 (from -r requirements-dev.txt (line 10))
+2026-12-14T09:05:01.7614594Z   Using cached atheris-3.1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (17 kB)
+2026-12-14T09:05:01.7684085Z Collecting packaging>=24.0 (from build==1.6.1->-r requirements-dev.txt (line 1))
+2026-12-14T09:05:01.7696114Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-14T09:05:01.7733037Z Collecting pyproject_hooks (from build==1.6.1->-r requirements-dev.txt (line 1))
+2026-12-14T09:05:01.7745612Z   Using cached pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+2026-12-14T09:05:01.7889712Z Collecting astroid<=4.4,>=4.3.4 (from pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.7897920Z   Using cached astroid-4.4.0-py3-none-any.whl.metadata (4.3 kB)
+2026-12-14T09:05:01.7942392Z Collecting dill>=0.3.6 (from pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.7950874Z   Using cached dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+2026-12-14T09:05:01.8148913Z Collecting isort!=5.13,<10,>=5 (from pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.8157409Z   Using cached isort-9.0.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-12-14T09:05:01.8193549Z Collecting mccabe<0.8,>=0.6 (from pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.8202517Z   Using cached mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+2026-12-14T09:05:01.8299486Z Collecting platformdirs>=2.2 (from pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.8308065Z   Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-14T09:05:01.8367928Z Collecting tomlkit>=0.10.1 (from pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:01.8376390Z   Using cached tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+2026-12-14T09:05:01.8579201Z Collecting PyYAML>=5.3.1 (from bandit==1.9.4->-r requirements-dev.txt (line 6))
+2026-12-14T09:05:01.8587265Z   Using cached pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-14T09:05:01.8667699Z Collecting stevedore>=1.20.0 (from bandit==1.9.4->-r requirements-dev.txt (line 6))
+2026-12-14T09:05:01.8675851Z   Using cached stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+2026-12-14T09:05:01.8853931Z Collecting rich (from bandit==1.9.4->-r requirements-dev.txt (line 6))
+2026-12-14T09:05:01.8863253Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-14T09:05:01.8910777Z Collecting iniconfig>=2 (from pytest==9.2.0->-r requirements-dev.txt (line 7))
+2026-12-14T09:05:01.8920707Z   Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-14T09:05:01.8961754Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0->-r requirements-dev.txt (line 7))
+2026-12-14T09:05:01.8970284Z   Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-14T09:05:01.9045403Z Collecting pygments>=2.15 (from pytest==9.2.0->-r requirements-dev.txt (line 7))
+2026-12-14T09:05:01.9055333Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-14T09:05:02.2147256Z Collecting coverage>=7.10.6 (from coverage[toml]>=7.10.6->pytest-cov==7.1.0->-r requirements-dev.txt (line 8))
+2026-12-14T09:05:02.2157665Z   Using cached coverage-7.18.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+2026-12-14T09:05:02.2219674Z Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis==6.173.3->-r requirements-dev.txt (line 9))
+2026-12-14T09:05:02.2228470Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-14T09:05:02.2269054Z Collecting mypy-extensions>=1.1.0 (from isort!=5.13,<10,>=5->pylint==4.1.4->-r requirements-dev.txt (line 4))
+2026-12-14T09:05:02.2277657Z   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-14T09:05:02.2361197Z Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4->-r requirements-dev.txt (line 6))
+2026-12-14T09:05:02.2369819Z   Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-14T09:05:02.2424070Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4->-r requirements-dev.txt (line 6))
+2026-12-14T09:05:02.2432488Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-14T09:05:02.2455853Z Using cached build-1.6.1-py3-none-any.whl (31 kB)
+2026-12-14T09:05:02.2464552Z Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+2026-12-14T09:05:02.2477374Z Using cached wheel-0.48.0-py3-none-any.whl (33 kB)
+2026-12-14T09:05:02.2485554Z Using cached pylint-4.1.4-py3-none-any.whl (591 kB)
+2026-12-14T09:05:02.2496879Z Using cached ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+2026-12-14T09:05:02.2540852Z Using cached bandit-1.9.4-py3-none-any.whl (134 kB)
+2026-12-14T09:05:02.2549423Z Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-14T09:05:02.2559887Z Using cached pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+2026-12-14T09:05:02.2568144Z Using cached hypothesis-6.173.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+2026-12-14T09:05:02.2582005Z Using cached atheris-3.1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (36.8 MB)
+2026-12-14T09:05:02.2708777Z Using cached astroid-4.4.0-py3-none-any.whl (303 kB)
+2026-12-14T09:05:02.2719149Z Using cached isort-9.0.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+2026-12-14T09:05:02.2733390Z Using cached mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+2026-12-14T09:05:02.2741921Z Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-14T09:05:02.2751109Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-14T09:05:02.2758950Z Using cached coverage-7.18.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+2026-12-14T09:05:02.2768544Z Using cached dill-0.4.1-py3-none-any.whl (120 kB)
+2026-12-14T09:05:02.2777239Z Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-14T09:05:02.2785071Z Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-14T09:05:02.2792951Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-14T09:05:02.2801871Z Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-14T09:05:02.2810555Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-14T09:05:02.2823520Z Using cached pyyaml-6.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (819 kB)
+2026-12-14T09:05:02.2834977Z Using cached stevedore-5.10.0-py3-none-any.whl (56 kB)
+2026-12-14T09:05:02.2843201Z Using cached tomlkit-0.15.3-py3-none-any.whl (55 kB)
+2026-12-14T09:05:02.2851919Z Using cached pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+2026-12-14T09:05:02.2859796Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+2026-12-14T09:05:02.2869541Z Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-12-14T09:05:02.2878350Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-14T09:05:02.6101155Z Installing collected packages: sortedcontainers, atheris, tomlkit, stevedore, setuptools, ruff, PyYAML, pyproject_hooks, pygments, pluggy, platformdirs, packaging, mypy-extensions, mdurl, mccabe, iniconfig, hypothesis, dill, coverage, astroid, wheel, pytest, markdown-it-py, isort, build, rich, pytest-cov, pylint, bandit
+2026-12-14T09:05:06.7303431Z 
+2026-12-14T09:05:06.7327278Z Successfully installed PyYAML-6.0.4 astroid-4.4.0 atheris-3.1.0 bandit-1.9.4 build-1.6.1 coverage-7.18.0 dill-0.4.1 hypothesis-6.173.3 iniconfig-2.3.1 isort-9.0.2 markdown-it-py-4.3.0 mccabe-0.7.0 mdurl-0.1.2 mypy-extensions-1.2.0 packaging-26.4 platformdirs-4.14.10 pluggy-1.7.0 pygments-2.21.0 pylint-4.1.4 pyproject_hooks-1.3.3 pytest-9.2.0 pytest-cov-7.1.0 rich-15.0.0 ruff-0.17.6 setuptools-84.2.1 sortedcontainers-2.4.0 stevedore-5.10.0 tomlkit-0.15.3 wheel-0.48.0
+2026-12-14T09:05:06.7333655Z 
+2026-12-14T09:05:06.7333935Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-14T09:05:06.7334613Z [notice] To update, run: pip install --upgrade pip
+2026-12-14T09:05:06.8595336Z ##[group]Run python tools/quality_gate.py
+2026-12-14T09:05:06.8595755Z python tools/quality_gate.py
+2026-12-14T09:05:06.8616108Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:05:06.8616477Z env:
+2026-12-14T09:05:06.8616862Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:06.8617412Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:06.8617848Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:06.8618293Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:06.8618696Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:06.8619122Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:06.8619482Z ##[endgroup]
+2026-12-14T09:05:06.9306465Z All checks passed!
+2026-12-14T09:05:11.4182853Z [main]	INFO	profile include tests: None
+2026-12-14T09:05:11.4183458Z [main]	INFO	profile exclude tests: None
+2026-12-14T09:05:11.4184484Z [main]	INFO	cli include tests: None
+2026-12-14T09:05:11.4184977Z [main]	INFO	cli exclude tests: None
+2026-12-14T09:05:11.5747503Z [json]	INFO	JSON output written to file: /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/test/results/bandit-current.json
+2026-12-14T09:05:11.6129958Z Security gate: 3 reviewed findings; 0 unexpected findings.
+2026-12-14T09:05:11.6240320Z ##[group]Run python -m pytest --junitxml=test/results/ci-tests.xml --cov=shared_ledger --cov-branch --cov-report=xml:test/results/ci-coverage.xml
+2026-12-14T09:05:11.6242703Z python -m pytest --junitxml=test/results/ci-tests.xml --cov=shared_ledger --cov-branch --cov-report=xml:test/results/ci-coverage.xml
+2026-12-14T09:05:11.6282205Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:05:11.6282760Z env:
+2026-12-14T09:05:11.6283337Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:11.6284149Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:11.6284773Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:11.6285296Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:11.6285935Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:11.6286669Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:11.6287431Z ##[endgroup]
+2026-12-14T09:05:13.3954182Z ============================= test session starts ==============================
+2026-12-14T09:05:13.3954962Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+2026-12-14T09:05:13.3956000Z rootdir: /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB
+2026-12-14T09:05:13.3956600Z configfile: pyproject.toml
+2026-12-14T09:05:13.3957295Z testpaths: backend/tests, test/unit, test/integration
+2026-12-14T09:05:13.3958005Z plugins: hypothesis-6.173.3, platformdirs-4.14.10, cov-7.1.0
+2026-12-14T09:05:13.3958596Z collected 125 items
+2026-12-14T09:05:13.3958766Z 
+2026-12-14T09:05:17.4531963Z backend/tests/test_http.py .......                                       [  5%]
+2026-12-14T09:05:18.7495236Z backend/tests/test_workflows.py ........................................ [ 37%]
+2026-12-14T09:05:18.7963650Z .                                                                        [ 38%]
+2026-12-14T09:05:18.9036806Z test/unit/test_domain_boundaries.py .................................... [ 67%]
+2026-12-14T09:05:18.9120520Z .................                                                        [ 80%]
+2026-12-14T09:05:19.0180797Z test/unit/test_injected_repairs.py ...                                   [ 83%]
+2026-12-14T09:05:19.6474823Z test/unit/test_regressions.py .................                          [ 96%]
+2026-12-14T09:05:21.1786392Z test/integration/test_http_reliability.py ...                            [ 99%]
+2026-12-14T09:05:22.0623644Z test/integration/test_multi_module_flow.py .                             [100%]
+2026-12-14T09:05:22.0624211Z 
+2026-12-14T09:05:22.0624599Z - generated xml file: /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/test/results/ci-tests.xml -
+2026-12-14T09:05:22.0625469Z ================================ tests coverage ================================
+2026-12-14T09:05:22.0625962Z _______________ coverage: platform linux, python 3.14.10-final-0 _______________
+2026-12-14T09:05:22.0626242Z 
+2026-12-14T09:05:22.0626499Z Coverage XML written to file test/results/ci-coverage.xml
+2026-12-14T09:05:22.0627146Z ============================= 125 passed in 9.39s ==============================
+2026-12-14T09:05:22.1247271Z ##[group]Run python -m pytest test/unit --cov=shared_ledger.domain --cov-branch --cov-fail-under=80 --cov-report=json:test/results/ci-unit-coverage.json
+2026-12-14T09:05:22.1248839Z python -m pytest test/unit --cov=shared_ledger.domain --cov-branch --cov-fail-under=80 --cov-report=json:test/results/ci-unit-coverage.json
+2026-12-14T09:05:22.1276281Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:05:22.1276750Z env:
+2026-12-14T09:05:22.1277547Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:22.1278198Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:22.1278774Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:22.1279475Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:22.1280128Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:22.1280793Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:22.1281469Z ##[endgroup]
+2026-12-14T09:05:22.5368534Z ============================= test session starts ==============================
+2026-12-14T09:05:22.5369268Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+2026-12-14T09:05:22.5369907Z rootdir: /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB
+2026-12-14T09:05:22.5370517Z configfile: pyproject.toml
+2026-12-14T09:05:22.5371022Z plugins: hypothesis-6.173.3, platformdirs-4.14.10, cov-7.1.0
+2026-12-14T09:05:22.5371468Z collected 73 items
+2026-12-14T09:05:22.5371617Z 
+2026-12-14T09:05:22.6328128Z test/unit/test_domain_boundaries.py .................................... [ 49%]
+2026-12-14T09:05:22.6408901Z .................                                                        [ 72%]
+2026-12-14T09:05:22.7470604Z test/unit/test_injected_repairs.py ...                                   [ 76%]
+2026-12-14T09:05:23.3560623Z test/unit/test_regressions.py .................                          [100%]
+2026-12-14T09:05:23.3561069Z 
+2026-12-14T09:05:23.3561333Z ================================ tests coverage ================================
+2026-12-14T09:05:23.3561924Z _______________ coverage: platform linux, python 3.14.10-final-0 _______________
+2026-12-14T09:05:23.3562290Z 
+2026-12-14T09:05:23.3562543Z Coverage JSON written to file test/results/ci-unit-coverage.json
+2026-12-14T09:05:23.3563168Z Required test coverage of 80% reached. Total coverage: 99.00%
+2026-12-14T09:05:23.3563748Z ============================== 73 passed in 0.94s ==============================
+2026-12-14T09:05:23.4136868Z ##[group]Run python tools/run_fuzz.py --phase ci --runs 5000 --seconds 10
+2026-12-14T09:05:23.4137641Z python tools/run_fuzz.py --phase ci --runs 5000 --seconds 10
+2026-12-14T09:05:23.4156763Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:05:23.4157416Z env:
+2026-12-14T09:05:23.4157758Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:23.4158256Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:23.4158736Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:23.4159139Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:23.4159540Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:23.4159985Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:23.4160343Z ##[endgroup]
+2026-12-14T09:05:24.7286811Z query exit 0 retained reproducers 1
+2026-12-14T09:05:25.8801590Z unicode exit 0 retained reproducers 1
+2026-12-14T09:05:38.0412679Z csv exit 0 retained reproducers 1
+2026-12-14T09:05:38.0542601Z ##[group]Run python -m build --no-isolation
+2026-12-14T09:05:38.0543052Z python -m build --no-isolation
+2026-12-14T09:05:38.0543458Z python tasks.py zipapp
+2026-12-14T09:05:38.0564421Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:05:38.0564764Z env:
+2026-12-14T09:05:38.0565192Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:38.0565733Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:38.0566282Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:38.0566762Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:38.0567522Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:38.0568116Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:38.0568496Z ##[endgroup]
+2026-12-14T09:05:38.1365148Z * Getting build dependencies for sdist...
+2026-12-14T09:05:38.3403792Z running egg_info
+2026-12-14T09:05:38.3424854Z creating backend/shared_ledger.egg-info
+2026-12-14T09:05:38.3425503Z writing backend/shared_ledger.egg-info/PKG-INFO
+2026-12-14T09:05:38.3429051Z writing dependency_links to backend/shared_ledger.egg-info/dependency_links.txt
+2026-12-14T09:05:38.3431192Z writing entry points to backend/shared_ledger.egg-info/entry_points.txt
+2026-12-14T09:05:38.3432924Z writing top-level names to backend/shared_ledger.egg-info/top_level.txt
+2026-12-14T09:05:38.3433781Z writing manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.3484991Z reading manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.3485704Z reading manifest template 'MANIFEST.in'
+2026-12-14T09:05:38.3526021Z writing manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.3893151Z * Building sdist...
+2026-12-14T09:05:38.5284629Z running sdist
+2026-12-14T09:05:38.5285201Z running egg_info
+2026-12-14T09:05:38.5324504Z writing backend/shared_ledger.egg-info/PKG-INFO
+2026-12-14T09:05:38.5328373Z writing dependency_links to backend/shared_ledger.egg-info/dependency_links.txt
+2026-12-14T09:05:38.5331141Z writing entry points to backend/shared_ledger.egg-info/entry_points.txt
+2026-12-14T09:05:38.5333076Z writing top-level names to backend/shared_ledger.egg-info/top_level.txt
+2026-12-14T09:05:38.5380600Z reading manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.5387214Z reading manifest template 'MANIFEST.in'
+2026-12-14T09:05:38.5427374Z writing manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.5430022Z running check
+2026-12-14T09:05:38.5453877Z creating shared_ledger-1.0.0
+2026-12-14T09:05:38.5456272Z creating shared_ledger-1.0.0/backend
+2026-12-14T09:05:38.5456817Z creating shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5457900Z creating shared_ledger-1.0.0/backend/shared_ledger.egg-info
+2026-12-14T09:05:38.5458550Z creating shared_ledger-1.0.0/backend/tests
+2026-12-14T09:05:38.5459238Z creating shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5460013Z creating shared_ledger-1.0.0/docs/evidence
+2026-12-14T09:05:38.5460589Z creating shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5461402Z creating shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5461924Z creating shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5462877Z creating shared_ledger-1.0.0/frontend
+2026-12-14T09:05:38.5463414Z creating shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5463881Z copying files to shared_ledger-1.0.0...
+2026-12-14T09:05:38.5464435Z copying MANIFEST.in -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5465594Z copying README.md -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5466551Z copying pyproject.toml -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5467378Z copying requirements-dev.txt -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5468279Z copying run.py -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5469010Z copying tasks.py -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5470097Z copying 启动.cmd -> shared_ledger-1.0.0
+2026-12-14T09:05:38.5470875Z copying backend/README.md -> shared_ledger-1.0.0/backend
+2026-12-14T09:05:38.5471579Z copying backend/benchmark.py -> shared_ledger-1.0.0/backend
+2026-12-14T09:05:38.5472458Z copying backend/build_support.py -> shared_ledger-1.0.0/backend
+2026-12-14T09:05:38.5473818Z copying backend/shared_ledger/__init__.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5474467Z copying backend/shared_ledger/__main__.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5475204Z copying backend/shared_ledger/application.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5476005Z copying backend/shared_ledger/auth.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5476822Z copying backend/shared_ledger/cli.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5477808Z copying backend/shared_ledger/demo.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5478472Z copying backend/shared_ledger/domain.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5479455Z copying backend/shared_ledger/entries.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5480344Z copying backend/shared_ledger/extras.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5481176Z copying backend/shared_ledger/members.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5482586Z copying backend/shared_ledger/reporting.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5483146Z copying backend/shared_ledger/schema.sql -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5483916Z copying backend/shared_ledger/server.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5484535Z copying backend/shared_ledger/storage.py -> shared_ledger-1.0.0/backend/shared_ledger
+2026-12-14T09:05:38.5485529Z copying backend/shared_ledger.egg-info/PKG-INFO -> shared_ledger-1.0.0/backend/shared_ledger.egg-info
+2026-12-14T09:05:38.5486421Z copying backend/shared_ledger.egg-info/SOURCES.txt -> shared_ledger-1.0.0/backend/shared_ledger.egg-info
+2026-12-14T09:05:38.5487555Z copying backend/shared_ledger.egg-info/dependency_links.txt -> shared_ledger-1.0.0/backend/shared_ledger.egg-info
+2026-12-14T09:05:38.5488620Z copying backend/shared_ledger.egg-info/entry_points.txt -> shared_ledger-1.0.0/backend/shared_ledger.egg-info
+2026-12-14T09:05:38.5489402Z copying backend/shared_ledger.egg-info/top_level.txt -> shared_ledger-1.0.0/backend/shared_ledger.egg-info
+2026-12-14T09:05:38.5490121Z copying backend/tests/test_http.py -> shared_ledger-1.0.0/backend/tests
+2026-12-14T09:05:38.5490806Z copying backend/tests/test_workflows.py -> shared_ledger-1.0.0/backend/tests
+2026-12-14T09:05:38.5491489Z copying docs/alipay-integration.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5492104Z copying docs/api.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5492654Z copying docs/architecture.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5493297Z copying docs/decisions.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5493967Z copying docs/development.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5494636Z copying docs/history.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5495205Z copying docs/requirements.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5496407Z copying docs/实验报告.md -> shared_ledger-1.0.0/docs
+2026-12-14T09:05:38.5497058Z copying docs/evidence/official-java-jointaccount.json -> shared_ledger-1.0.0/docs/evidence
+2026-12-14T09:05:38.5497965Z copying docs/evidence/official-sdk-index.json -> shared_ledger-1.0.0/docs/evidence
+2026-12-14T09:05:38.5498824Z copying docs/screenshots/amount-keypad.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5499836Z copying docs/screenshots/audit-log.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5501448Z copying docs/screenshots/correction-result.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5502178Z copying docs/screenshots/csv-import.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5503251Z copying docs/screenshots/member-history.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5504217Z copying docs/screenshots/one-time-invitation.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5505252Z copying docs/screenshots/settlement-history.jpg -> shared_ledger-1.0.0/docs/screenshots
+2026-12-14T09:05:38.5506002Z copying docs/uml/README.md -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5506797Z copying docs/uml/class-diagram.png -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5508429Z copying docs/uml/class-diagram.puml -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5509114Z copying docs/uml/component-diagram.png -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5509995Z copying docs/uml/component-diagram.puml -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5510902Z copying docs/uml/correction-sequence.png -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5511658Z copying docs/uml/correction-sequence.puml -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5512546Z copying docs/uml/entry-state.png -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5513259Z copying docs/uml/entry-state.puml -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5513899Z copying docs/uml/invitation-sequence.png -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5514881Z copying docs/uml/invitation-sequence.puml -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5515392Z copying docs/uml/member-exit-sequence.png -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5516429Z copying docs/uml/member-exit-sequence.puml -> shared_ledger-1.0.0/docs/uml
+2026-12-14T09:05:38.5517265Z copying docs/verification/README.md -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5518121Z copying docs/verification/build.json -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5518840Z copying docs/verification/build.txt -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5519918Z copying docs/verification/performance-baseline.json -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5520852Z copying docs/verification/source-count.json -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5521727Z copying docs/verification/style.txt -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5522532Z copying docs/verification/tests.txt -> shared_ledger-1.0.0/docs/verification
+2026-12-14T09:05:38.5523292Z copying frontend/README.md -> shared_ledger-1.0.0/frontend
+2026-12-14T09:05:38.5523968Z copying frontend/app.js -> shared_ledger-1.0.0/frontend
+2026-12-14T09:05:38.5524714Z copying frontend/index.html -> shared_ledger-1.0.0/frontend
+2026-12-14T09:05:38.5525332Z copying frontend/style.css -> shared_ledger-1.0.0/frontend
+2026-12-14T09:05:38.5526025Z copying tools/quality_gate.py -> shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5526602Z copying tools/record_analysis.py -> shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5527481Z copying tools/render_uml.py -> shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5528166Z copying tools/replay_crashes.py -> shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5528743Z copying tools/run_fuzz.py -> shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5529245Z copying tools/verify_build.py -> shared_ledger-1.0.0/tools
+2026-12-14T09:05:38.5532303Z Writing shared_ledger-1.0.0/setup.cfg
+2026-12-14T09:05:38.5533565Z Creating tar archive
+2026-12-14T09:05:38.6098377Z removing 'shared_ledger-1.0.0' (and everything under it)
+2026-12-14T09:05:38.6645748Z * Building wheel from sdist
+2026-12-14T09:05:38.6649896Z * Getting build dependencies for wheel...
+2026-12-14T09:05:38.8030243Z running egg_info
+2026-12-14T09:05:38.8050744Z writing backend/shared_ledger.egg-info/PKG-INFO
+2026-12-14T09:05:38.8054189Z writing dependency_links to backend/shared_ledger.egg-info/dependency_links.txt
+2026-12-14T09:05:38.8056534Z writing entry points to backend/shared_ledger.egg-info/entry_points.txt
+2026-12-14T09:05:38.8058530Z writing top-level names to backend/shared_ledger.egg-info/top_level.txt
+2026-12-14T09:05:38.8103850Z reading manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.8111068Z reading manifest template 'MANIFEST.in'
+2026-12-14T09:05:38.8148258Z writing manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.8427188Z * Building wheel...
+2026-12-14T09:05:38.9816224Z running bdist_wheel
+2026-12-14T09:05:38.9907228Z running build
+2026-12-14T09:05:38.9907670Z running build_py
+2026-12-14T09:05:38.9911359Z creating build/lib/shared_ledger
+2026-12-14T09:05:38.9913282Z copying backend/shared_ledger/__init__.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9914772Z copying backend/shared_ledger/demo.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9915997Z copying backend/shared_ledger/entries.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9917338Z copying backend/shared_ledger/__main__.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9918509Z copying backend/shared_ledger/cli.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9919141Z copying backend/shared_ledger/server.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9920472Z copying backend/shared_ledger/auth.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9921329Z copying backend/shared_ledger/extras.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9922649Z copying backend/shared_ledger/application.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9923299Z copying backend/shared_ledger/reporting.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9924766Z copying backend/shared_ledger/domain.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9925587Z copying backend/shared_ledger/storage.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9926563Z copying backend/shared_ledger/members.py -> build/lib/shared_ledger
+2026-12-14T09:05:38.9927581Z running egg_info
+2026-12-14T09:05:38.9947905Z writing backend/shared_ledger.egg-info/PKG-INFO
+2026-12-14T09:05:38.9953047Z writing dependency_links to backend/shared_ledger.egg-info/dependency_links.txt
+2026-12-14T09:05:38.9956472Z writing entry points to backend/shared_ledger.egg-info/entry_points.txt
+2026-12-14T09:05:38.9959694Z writing top-level names to backend/shared_ledger.egg-info/top_level.txt
+2026-12-14T09:05:38.9985729Z reading manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:38.9992483Z reading manifest template 'MANIFEST.in'
+2026-12-14T09:05:39.0031496Z writing manifest file 'backend/shared_ledger.egg-info/SOURCES.txt'
+2026-12-14T09:05:39.0039002Z copying backend/shared_ledger/schema.sql -> build/lib/shared_ledger
+2026-12-14T09:05:39.0042543Z copying /tmp/build-via-sdist-kktpfdjl/shared_ledger-1.0.0/frontend/index.html -> build/lib/shared_ledger/static
+2026-12-14T09:05:39.0043852Z copying /tmp/build-via-sdist-kktpfdjl/shared_ledger-1.0.0/frontend/app.js -> build/lib/shared_ledger/static
+2026-12-14T09:05:39.0045555Z copying /tmp/build-via-sdist-kktpfdjl/shared_ledger-1.0.0/frontend/style.css -> build/lib/shared_ledger/static
+2026-12-14T09:05:39.0093914Z installing to build/bdist.linux-x86_64/wheel
+2026-12-14T09:05:39.0094584Z running install
+2026-12-14T09:05:39.0151519Z running install_lib
+2026-12-14T09:05:39.0171263Z creating build/bdist.linux-x86_64/wheel
+2026-12-14T09:05:39.0172765Z creating build/bdist.linux-x86_64/wheel/shared_ledger
+2026-12-14T09:05:39.0173775Z copying build/lib/shared_ledger/__init__.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0174576Z copying build/lib/shared_ledger/demo.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0175393Z copying build/lib/shared_ledger/entries.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0176377Z copying build/lib/shared_ledger/__main__.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0177532Z copying build/lib/shared_ledger/cli.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0178277Z copying build/lib/shared_ledger/server.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0179351Z copying build/lib/shared_ledger/auth.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0180513Z copying build/lib/shared_ledger/extras.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0181521Z copying build/lib/shared_ledger/application.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0182460Z copying build/lib/shared_ledger/schema.sql -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0183177Z copying build/lib/shared_ledger/reporting.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0184019Z creating build/bdist.linux-x86_64/wheel/shared_ledger/static
+2026-12-14T09:05:39.0184714Z copying build/lib/shared_ledger/static/style.css -> build/bdist.linux-x86_64/wheel/./shared_ledger/static
+2026-12-14T09:05:39.0185686Z copying build/lib/shared_ledger/static/index.html -> build/bdist.linux-x86_64/wheel/./shared_ledger/static
+2026-12-14T09:05:39.0186444Z copying build/lib/shared_ledger/static/app.js -> build/bdist.linux-x86_64/wheel/./shared_ledger/static
+2026-12-14T09:05:39.0187419Z copying build/lib/shared_ledger/domain.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0188161Z copying build/lib/shared_ledger/storage.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0189126Z copying build/lib/shared_ledger/members.py -> build/bdist.linux-x86_64/wheel/./shared_ledger
+2026-12-14T09:05:39.0189709Z running install_egg_info
+2026-12-14T09:05:39.0208715Z Copying backend/shared_ledger.egg-info to build/bdist.linux-x86_64/wheel/./shared_ledger-1.0.0-py3.14.egg-info
+2026-12-14T09:05:39.0212280Z running install_scripts
+2026-12-14T09:05:39.0216762Z creating build/bdist.linux-x86_64/wheel/shared_ledger-1.0.0.dist-info/WHEEL
+2026-12-14T09:05:39.0220423Z creating '/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/dist/.tmp-0gjzwiic/shared_ledger-1.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+2026-12-14T09:05:39.0222158Z adding 'shared_ledger/__init__.py'
+2026-12-14T09:05:39.0223810Z adding 'shared_ledger/__main__.py'
+2026-12-14T09:05:39.0226683Z adding 'shared_ledger/application.py'
+2026-12-14T09:05:39.0229018Z adding 'shared_ledger/auth.py'
+2026-12-14T09:05:39.0231034Z adding 'shared_ledger/cli.py'
+2026-12-14T09:05:39.0233118Z adding 'shared_ledger/demo.py'
+2026-12-14T09:05:39.0235839Z adding 'shared_ledger/domain.py'
+2026-12-14T09:05:39.0239564Z adding 'shared_ledger/entries.py'
+2026-12-14T09:05:39.0242121Z adding 'shared_ledger/extras.py'
+2026-12-14T09:05:39.0244924Z adding 'shared_ledger/members.py'
+2026-12-14T09:05:39.0248831Z adding 'shared_ledger/reporting.py'
+2026-12-14T09:05:39.0250791Z adding 'shared_ledger/schema.sql'
+2026-12-14T09:05:39.0253138Z adding 'shared_ledger/server.py'
+2026-12-14T09:05:39.0255652Z adding 'shared_ledger/storage.py'
+2026-12-14T09:05:39.0266338Z adding 'shared_ledger/static/app.js'
+2026-12-14T09:05:39.0268116Z adding 'shared_ledger/static/index.html'
+2026-12-14T09:05:39.0271006Z adding 'shared_ledger/static/style.css'
+2026-12-14T09:05:39.0273944Z adding 'shared_ledger-1.0.0.dist-info/METADATA'
+2026-12-14T09:05:39.0275047Z adding 'shared_ledger-1.0.0.dist-info/WHEEL'
+2026-12-14T09:05:39.0276163Z adding 'shared_ledger-1.0.0.dist-info/entry_points.txt'
+2026-12-14T09:05:39.0276759Z adding 'shared_ledger-1.0.0.dist-info/top_level.txt'
+2026-12-14T09:05:39.0278980Z adding 'shared_ledger-1.0.0.dist-info/RECORD'
+2026-12-14T09:05:39.0280091Z removing build/bdist.linux-x86_64/wheel
+2026-12-14T09:05:39.0564753Z Successfully built shared_ledger-1.0.0.tar.gz and shared_ledger-1.0.0-py3-none-any.whl
+2026-12-14T09:05:39.1610814Z /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/dist/shared-ledger.pyz
+2026-12-14T09:05:39.1762945Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T09:05:39.1763359Z with:
+2026-12-14T09:05:39.1763684Z   name: quality-evidence-python-3.14
+2026-12-14T09:05:39.1764031Z   path: test/results/
+test/fuzz/logs/
+
+2026-12-14T09:05:39.1764688Z   retention-days: 14
+2026-12-14T09:05:39.1765012Z   if-no-files-found: warn
+2026-12-14T09:05:39.1765308Z   compression-level: 6
+2026-12-14T09:05:39.1765619Z   overwrite: false
+2026-12-14T09:05:39.1765895Z   include-hidden-files: false
+2026-12-14T09:05:39.1766252Z env:
+2026-12-14T09:05:39.1766562Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:39.1767187Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-14T09:05:39.1767658Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:39.1768082Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:39.1768512Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-14T09:05:39.1769001Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-14T09:05:39.1769401Z ##[endgroup]
+2026-12-14T09:05:39.3133923Z (node:2367) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T09:05:39.3134578Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T09:05:39.3242729Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T09:05:39.3245293Z The least common ancestor is /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/test. This will be the root directory of the artifact
+2026-12-14T09:05:39.3246368Z With the provided path, there will be 40 files uploaded
+2026-12-14T09:05:39.3247543Z Artifact name is valid!
+2026-12-14T09:05:39.3247995Z Root directory input is valid!
+2026-12-14T09:05:39.6364710Z Beginning upload of artifact content to blob storage
+2026-12-14T09:05:39.6908498Z (node:2367) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T09:05:39.8933580Z Uploaded bytes 65739
+2026-12-14T09:05:39.9431537Z Finished uploading artifact content to blob storage!
+2026-12-14T09:05:39.9432425Z SHA256 digest of uploaded artifact zip is f42a5238d6a166f38a88b0bec68948ff4f6d270b5e8c7ac9002ecd11e74638ef
+2026-12-14T09:05:39.9433949Z Finalizing artifact upload
+2026-12-14T09:05:40.3139792Z Artifact quality-evidence-python-3.14.zip successfully finalized. Artifact ID 16732854788
+2026-12-14T09:05:40.3141565Z Artifact quality-evidence-python-3.14 has been successfully uploaded! Final size is 65739 bytes. Artifact ID is 16732854788
+2026-12-14T09:05:40.3146500Z Artifact download URL: https://github.com/FluxionLight/NationalCenterU2026_SE_LAB/actions/runs/49250404528/artifacts/16732854788
+2026-12-14T09:05:40.3306665Z Post job cleanup.
+2026-12-14T09:05:40.4541433Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB --files-from manifest.txt --use-compress-program zstdmt
+2026-12-14T09:05:41.7246201Z Sent 58064896 of 60062960 (96.7%), 55.4 MBs/sec
+2026-12-14T09:05:42.1966006Z Sent 60062960 of 60062960 (100.0%), 38.9 MBs/sec
+2026-12-14T09:05:42.3393424Z Cache saved with the key: setup-python-Linux-x64-26.04-Ubuntu-python-3.14.10-pip-7d2dca80aab149f79372ba7f4f66ad318f3557fc2c9b94053d0363c767e735e2
+2026-12-14T09:05:42.3515655Z Post job cleanup.
+2026-12-14T09:05:42.4237439Z [command]/usr/bin/git version
+2026-12-14T09:05:42.4275912Z git version 2.56.1
+2026-12-14T09:05:42.4310551Z Temporarily overriding HOME='/home/runner/work/_temp/fed6b1b1-da47-497c-9f8b-9f78b7b596f8' before making global git config changes
+2026-12-14T09:05:42.4311798Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T09:05:42.4315483Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB
+2026-12-14T09:05:42.4347378Z Removing SSH command configuration
+2026-12-14T09:05:42.4353164Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:05:42.4382359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:05:42.4613663Z Removing HTTP extra header
+2026-12-14T09:05:42.4618946Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:05:42.4649899Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:05:42.4857298Z Removing includeIf entries pointing to credentials config files
+2026-12-14T09:05:42.4864925Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:05:42.4885826Z includeif.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git.path
+2026-12-14T09:05:42.4886843Z includeif.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git/worktrees/*.path
+2026-12-14T09:05:42.4887828Z includeif.gitdir:/github/workspace/.git.path
+2026-12-14T09:05:42.4888508Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-14T09:05:42.4895379Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git.path
+2026-12-14T09:05:42.4913066Z /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.4922564Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git.path /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.4953108Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git/worktrees/*.path
+2026-12-14T09:05:42.4973266Z /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.4984741Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/NationalCenterU2026_SE_LAB/NationalCenterU2026_SE_LAB/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.5021078Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-14T09:05:42.5039278Z /github/runner_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.5044438Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.5077517Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-14T09:05:42.5098623Z /github/runner_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.5113856Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config
+2026-12-14T09:05:42.5144134Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:05:42.5345788Z Removing credentials config '/home/runner/work/_temp/git-credentials-6442a503-6c10-49a4-9222-208a20f9d576.config'
+2026-12-14T09:05:42.5467669Z Cleaning up orphan processes
+2026-12-14T09:05:42.5748483Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
