@@ -8,7 +8,6 @@ __pycache__/
 .pytest_cache/
 test/results/htmlcov/
 .ruff_cache/
-.pytest_cache/
 .pylint.d/
 .coverage
 htmlcov/

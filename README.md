@@ -63,6 +63,16 @@ python tasks.py count
 python tasks.py zipapp
 ```
 
+软件分析、测试与修复使用独立的开发工具，运行时仍只依赖标准库：
+
+```powershell
+.\.venv\Scripts\python tools/quality_gate.py
+.\.venv\Scripts\python -m pytest --cov=shared_ledger --cov-branch
+.\.venv\Scripts\python -m pytest test/unit --cov=shared_ledger.domain --cov-branch --cov-fail-under=80
+```
+
+`test/README.md` 说明测试、崩溃回放和 Linux Atheris 环境的复现步骤；`analyze/README.md` 说明逐项告警判断。GitHub Actions 同时检查 Python 3.11 和 3.14，其中 3.14 任务执行模糊测试。Atheris 3.1.0 仅在 Linux、Python 3.14 及以上安装，本项目运行与普通测试仍支持 Python 3.11。
+
 `dist/` 保存构建结果，`build/`、缓存、数据库和虚拟环境均不进入 Git。安装 wheel 或直接运行 zipapp：
 
 ```powershell
@@ -84,7 +94,9 @@ SE/
 │   ├── tests/           # 业务与 HTTP 自动化测试
 │   ├── build_support.py # 构建时打包前端资源
 │   └── benchmark.py     # 性能测试
-├── tools/               # UML 渲染工具
+├── tools/               # 构建验证、静态检查、崩溃回放与 UML 渲染
+├── test/                # 边界单元测试、集成测试、模糊输入与结果
+├── analyze/             # 告警核对、植入对照与修复前源码
 ├── docs/                # 需求、架构、决策、接口与开发记录
 │   ├── uml/             # 一套 PlantUML 源文件与对应图片
 │   ├── screenshots/     # 当前程序界面截图
@@ -104,6 +116,7 @@ SE/
 ## 文档入口
 
 - [实验报告（Markdown）](docs/实验报告.md)
+- [软件分析、测试与修复报告（Markdown）](docs/软件分析测试与修复报告.md)
 - [需求说明](docs/requirements.md)
 - [架构、数据与业务流程](docs/architecture.md)
 - [本机 HTTP 接口](docs/api.md)

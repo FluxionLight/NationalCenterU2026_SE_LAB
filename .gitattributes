@@ -19,3 +19,4 @@ analyze/*.patch -whitespace
 test/fuzz/logs/* -whitespace
 test/results/*.txt -whitespace
 test/results/*.xml -whitespace
+test/results/ci/*.txt -whitespace
